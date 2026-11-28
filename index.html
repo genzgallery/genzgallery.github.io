@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GenZ Gallery — Premium Finds</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- হেডার -->
+  <header class="header">
+    <h1>GenZ Gallery ✨</h1>
+    <p>Premium Finds, Bangladesh</p>
+  </header>
+
+  <!-- সার্চ ও ফিল্টার -->
+  <section class="toolbar">
+    <input id="search" type="text" placeholder="🔍 পণ্য খুঁজুন..." />
+    <select id="category">
+      <option value="">সব ক্যাটাগরি</option>
+    </select>
+    <select id="sort">
+      <option value="">ডিফল্ট</option>
+      <option value="price_asc">দাম: কম → বেশি</option>
+      <option value="price_desc">দাম: বেশি → কম</option>
+      <option value="name">নাম অনুযায়ী</option>
+    </select>
+  </section>
+
+  <!-- পণ্য গ্রিড -->
+  <main>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" style="display:none;">কোনো পণ্য পাওয়া যায়নি 😕</p>
+  </main>
+
+  <!-- অর্ডার সেকশন -->
+  <section class="order-section" id="order">
+    <h2>অর্ডার করতে চান?</h2>
+    <p>নিচের যেকোনো একটি মাধ্যমে যোগাযোগ করুন — আমরা দ্রুত সাড়া দেব।</p>
+    <div class="contact-buttons">
+      <a id="waBtn" class="contact-btn wa" target="_blank">
+        <span>💬</span> WhatsApp
+      </a>
+      <a id="igBtn" class="contact-btn ig" target="_blank">
+        <span>📸</span> Instagram
+      </a>
+      <a id="msgBtn" class="contact-btn msg" target="_blank">
+        <span>💌</span> Messenger
+      </a>
+      <a id="callBtn" class="contact-btn call">
+        <span>📞</span> কল করুন
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    © GenZ Gallery — Made in Bangladesh 🇧🇩
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
