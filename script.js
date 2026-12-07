@@ -75,6 +75,11 @@ document.getElementById('waBtn').href =
 document.getElementById('igBtn').href = `https://instagram.com/${contacts.instagram}`;
 document.getElementById('msgBtn').href = `https://m.me/${contacts.messenger}`;
 document.getElementById('callBtn').href = `tel:${contacts.phone}`;
-
+// স্টিকি বাটন লিংক
+document.getElementById('stickyWaBtn').href = 
+  `https://wa.me/${contacts.whatsapp}?text=${encodeURIComponent('আসসালামু আলাইকুম, আমি অর্ডার করতে চাই।')}`;
+document.getElementById('stickyCallBtn').href = `tel:${contacts.phone}`;
 // ====== প্রথমবার রেন্ডার ======
 render(products);
+
+
