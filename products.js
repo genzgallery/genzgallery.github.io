@@ -9,8 +9,8 @@ const products = [
     status: "In Stock",
     images: [
       "images/1.jpg",
-      "images/1_2.jpg", // আপনি চাইলে ২য় ছবি দিতে পারেন
-      "images/1_3.jpg"
+      "images/4.jpg", // আপনার ফোল্ডারে এই নামে ছবি থাকলে দেখাবে
+      "images/5.jpg"
     ]
   },
   {
@@ -40,6 +40,6 @@ const products = [
 ];
 
 const contacts = {
-  whatsapp: "8801700000000", // আপনার নম্বর দিন
-  messenger: "genzgallery"   // আপনার পেজের নাম দিন
+  whatsapp: "8801410678070", // আপনার আসল নম্বর দিন
+  messenger: "genzgallery"   // আপনার ফেসবুক পেজের নাম দিন
 };
