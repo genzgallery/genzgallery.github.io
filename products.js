@@ -1,39 +1,45 @@
-// ============================================
-// এখানে আপনার পণ্য যোগ করুন / পরিবর্তন করুন
-// ============================================
 const products = [
   {
     id: 1,
-    name: "Sage Green Tote Bag",
-    price: 850,
-    category: "Bag",
-    image: "images/tote1.jpg",
-    description: "হাতে বানানো কটন টোট ব্যাগ। রোজকার ব্যবহারের জন্য পারফেক্ট।",
+    name: "Classic Leather Watch",
+    price: 2500,
+    category: "watches",
+    desc: "Premium leather strap watch with a minimalist design. Perfect for daily wear.",
+    sizes: ["40mm", "42mm"],
+    status: "In Stock",
+    images: [
+      "images/1.jpg",
+      "images/1_2.jpg", // আপনি চাইলে ২য় ছবি দিতে পারেন
+      "images/1_3.jpg"
+    ]
   },
   {
     id: 2,
-    name: "Beige Ceramic Mug",
-    price: 450,
-    category: "Home",
-    image: "images/mug1.jpg",
-    description: "সিরামিক মগ, ৩৫০ মিলি। গরম কফি বা চায়ের জন্য।",
+    name: "Urban Tote Bag",
+    price: 1200,
+    category: "bags",
+    desc: "Spacious and stylish canvas tote bag for everyday use.",
+    sizes: ["Standard"],
+    status: "In Stock",
+    images: [
+      "images/2.jpg"
+    ]
   },
   {
     id: 3,
-    name: "Cream Handmade Soap",
-    price: 250,
-    category: "Skincare",
-    image: "images/soap1.jpg",
-    description: "ন্যাচারাল উপাদানে তৈরি হাতের সাবান। ১০০ গ্রাম।",
-  },
+    name: "Wireless Earbuds Pro",
+    price: 3500,
+    category: "gadgets",
+    desc: "High-quality sound with noise cancellation. Long battery life.",
+    sizes: ["White", "Black"],
+    status: "Limited Stock",
+    images: [
+      "images/3.jpg"
+    ]
+  }
 ];
 
-// ============================================
-// আপনার যোগাযোগের তথ্য এখানে দিন
-// ============================================
 const contacts = {
-  whatsapp: "8801700000000",   // আপনার WhatsApp নম্বর (880 দিয়ে শুরু, + ছাড়া)
-  instagram: "genz_gallery",    // আপনার Instagram username (@ ছাড়া)
-  messenger: "genzgallery",     // আপনার Facebook পেজের username
-  phone: "01700000000",         // কল করার নম্বর
+  whatsapp: "8801700000000", // আপনার নম্বর দিন
+  messenger: "genzgallery"   // আপনার পেজের নাম দিন
 };

@@ -1,85 +1,98 @@
-// ====== গ্রিড রেন্ডার ======
 const grid = document.getElementById('grid');
-const empty = document.getElementById('empty');
 const searchInput = document.getElementById('search');
-const categorySelect = document.getElementById('category');
 const sortSelect = document.getElementById('sort');
+const modal = document.getElementById('productModal');
+const closeModal = document.getElementById('closeModal');
 
-// ক্যাটাগরি অপশন তৈরি
-const categories = [...new Set(products.map(p => p.category))];
-categories.forEach(cat => {
-  const opt = document.createElement('option');
-  opt.value = cat;
-  opt.textContent = cat;
-  categorySelect.appendChild(opt);
-});
+let currentCategory = 'all';
 
-// ====== রেন্ডার ফাংশন ======
-function render(list) {
+// ১. রেন্ডার ফাংশন
+function renderProducts(list) {
   grid.innerHTML = '';
   if (list.length === 0) {
-    empty.style.display = 'block';
+    grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 40px; color: #666;">No products found.</p>';
     return;
   }
-  empty.style.display = 'none';
 
-  list.forEach((p, i) => {
+  list.forEach(p => {
     const card = document.createElement('div');
     card.className = 'card';
-    card.style.animationDelay = `${i * 0.06}s`;
-
-    const waText = encodeURIComponent(
-      `আসসালামু আলাইকুম, আমি "${p.name}" (৳${p.price}) অর্ডার করতে চাই।`
-    );
-    const waLink = `https://wa.me/${contacts.whatsapp}?text=${waText}`;
+    card.onclick = () => openModal(p);
+    
+    // চেক করা হচ্ছে ছবি আছে কিনা, না থাকলে প্লেসহোল্ডার দেখাবে
+    const imgSrc = p.images && p.images.length > 0 ? p.images[0] : 'https://via.placeholder.com/300?text=No+Image';
 
     card.innerHTML = `
-      <img src="${p.image}" alt="${p.name}"
-        onerror="this.src='https://via.placeholder.com/400x400/E8E0D5/6B7F5E?text=No+Image'">
+      <img src="${imgSrc}" alt="${p.name}" loading="lazy">
       <div class="card-body">
-        <span class="category">${p.category}</span>
+        <span class="category-tag">${p.category}</span>
         <h3>${p.name}</h3>
         <div class="price">৳${p.price}</div>
-        <p>${p.description}</p>
-        <a href="${waLink}" target="_blank" class="order-btn">WhatsApp-এ অর্ডার করুন</a>
       </div>
     `;
     grid.appendChild(card);
   });
 }
 
-// ====== ফিল্টার + সার্চ + সর্ট ======
-function applyFilters() {
-  let list = [...products];
+// ২. মডাল ওপেন
+function openModal(product) {
+  document.getElementById('modalImg').src = (product.images && product.images.length > 0) ? product.images[0] : 'https://via.placeholder.com/400?text=No+Image';
+  document.getElementById('modalTitle').textContent = product.name;
+  document.getElementById('modalPrice').textContent = `৳${product.price}`;
+  document.getElementById('modalDesc').textContent = product.desc;
+  
+  // সাইজ এবং স্ট্যাটাস
+  document.getElementById('modalSizes').textContent = product.sizes ? product.sizes.join(', ') : 'N/A';
+  const statusEl = document.getElementById('modalStatus');
+  statusEl.textContent = product.status || 'In Stock';
+  statusEl.className = product.status === 'Out of Stock' ? 'status-outstock' : 'status-instock';
 
-  const q = searchInput.value.trim().toLowerCase();
-  if (q) list = list.filter(p => p.name.toLowerCase().includes(q));
+  // হোয়াটসঅ্যাপ ও মেসেঞ্জার লিংক তৈরি
+  const text = `Hi GenZ Gallery, I want to order:\n\nProduct: ${product.name}\nPrice: ৳${product.price}\n\nMy details:\nName: \nPhone: \nAddress: `;
+  document.getElementById('modalWaBtn').href = `https://wa.me/${contacts.whatsapp}?text=${encodeURIComponent(text)}`;
+  document.getElementById('modalMsgBtn').href = `https://m.me/${contacts.messenger}`;
 
-  if (categorySelect.value) list = list.filter(p => p.category === categorySelect.value);
-
-  const sort = sortSelect.value;
-  if (sort === 'price_asc')  list.sort((a, b) => a.price - b.price);
-  if (sort === 'price_desc') list.sort((a, b) => b.price - a.price);
-  if (sort === 'name')       list.sort((a, b) => a.name.localeCompare(b.name));
-
-  render(list);
+  modal.classList.add('show');
 }
 
+// ৩. ফিল্টারিং এবং সর্টিং
+function applyFilters() {
+  let filtered = [...products];
+
+  // ক্যাটাগরি ফিল্টার
+  if (currentCategory !== 'all') {
+    filtered = filtered.filter(p => p.category === currentCategory);
+  }
+
+  // সার্চ ফিল্টার
+  const query = searchInput.value.toLowerCase();
+  if (query) {
+    filtered = filtered.filter(p => p.name.toLowerCase().includes(query));
+  }
+
+  // সর্টিং
+  const sortBy = sortSelect.value;
+  if (sortBy === 'price_asc') filtered.sort((a, b) => a.price - b.price);
+  if (sortBy === 'price_desc') filtered.sort((a, b) => b.price - a.price);
+
+  renderProducts(filtered);
+}
+
+// ৪. ইভেন্ট লিসেনার
 searchInput.addEventListener('input', applyFilters);
-categorySelect.addEventListener('change', applyFilters);
 sortSelect.addEventListener('change', applyFilters);
+closeModal.onclick = () => modal.classList.remove('show');
+modal.onclick = (e) => { if (e.target === modal) modal.classList.remove('show'); };
 
-// ====== যোগাযোগের লিংক ======
-document.getElementById('waBtn').href =
-  `https://wa.me/${contacts.whatsapp}?text=${encodeURIComponent('আসসালামু আলাইকুম, আমি অর্ডার করতে চাই।')}`;
-document.getElementById('igBtn').href = `https://instagram.com/${contacts.instagram}`;
-document.getElementById('msgBtn').href = `https://m.me/${contacts.messenger}`;
-document.getElementById('callBtn').href = `tel:${contacts.phone}`;
-// স্টিকি বাটন লিংক
-document.getElementById('stickyWaBtn').href = 
-  `https://wa.me/${contacts.whatsapp}?text=${encodeURIComponent('আসসালামু আলাইকুম, আমি অর্ডার করতে চাই।')}`;
-document.getElementById('stickyCallBtn').href = `tel:${contacts.phone}`;
-// ====== প্রথমবার রেন্ডার ======
-render(products);
+// ক্যাটাগরি কার্ডে ক্লিক করলে
+function filterByCategory(cat) {
+  currentCategory = cat;
+  document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+  applyFilters();
+}
 
+// ফুটার হোয়াটসঅ্যাপ লিংক
+document.getElementById('footerWaBtn').href = `https://wa.me/${contacts.whatsapp}`;
 
+// ৫. প্রথমবার লোড
+renderProducts(products);

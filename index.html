@@ -1,76 +1,104 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GenZ Gallery — Premium Finds</title>
+  <title>GenZ Gallery | Premium Lifestyle & Fashion</title>
+  <meta name="description" content="Shop premium watches, bags, and lifestyle products at GenZ Gallery. Best prices in Bangladesh. Fast delivery and easy WhatsApp ordering.">
   <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-  <!-- হেডার -->
-  <header class="header">
-    <h1>GenZ Gallery ✨</h1>
-    <p>Premium Finds, Bangladesh</p>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <h1 class="logo">GenZ Gallery</h1>
+      <div class="nav-links">
+        <a href="#products">Shop</a>
+        <a href="#categories">Categories</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-content">
+      <h2>Elevate Your Lifestyle</h2>
+      <p>Discover our exclusive collection of premium watches, accessories, and gadgets.</p>
+      <a href="#products" class="hero-btn">Shop Now</a>
+    </div>
   </header>
 
-  <!-- সার্চ ও ফিল্টার -->
-  <section class="toolbar">
-    <input id="search" type="text" placeholder="🔍 পণ্য খুঁজুন..." />
-    <select id="category">
-      <option value="">সব ক্যাটাগরি</option>
-    </select>
-    <select id="sort">
-      <option value="">ডিফল্ট</option>
-      <option value="price_asc">দাম: কম → বেশি</option>
-      <option value="price_desc">দাম: বেশি → কম</option>
-      <option value="name">নাম অনুযায়ী</option>
-    </select>
-  </section>
-
-  <!-- পণ্য গ্রিড -->
-  <main>
-    <div id="grid" class="grid"></div>
-    <p id="empty" class="empty" style="display:none;">কোনো পণ্য পাওয়া যায়নি 😕</p>
-  </main>
-
-  <!-- অর্ডার সেকশন -->
-  <section class="order-section" id="order">
-    <h2>অর্ডার করতে চান?</h2>
-    <p>নিচের যেকোনো একটি মাধ্যমে যোগাযোগ করুন — আমরা দ্রুত সাড়া দেব।</p>
-    <div class="contact-buttons">
-      <a id="waBtn" class="contact-btn wa" target="_blank">
-        <span>💬</span> WhatsApp
-      </a>
-      <a id="igBtn" class="contact-btn ig" target="_blank">
-        <span>📸</span> Instagram
-      </a>
-      <a id="msgBtn" class="contact-btn msg" target="_blank">
-        <span>💌</span> Messenger
-      </a>
-      <a id="callBtn" class="contact-btn call">
-        <span>📞</span> কল করুন
-      </a>
+  <!-- Categories Section -->
+  <section id="categories" class="categories-section">
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="category-grid">
+      <div class="category-card" onclick="filterByCategory('watches')">⌚ Watches</div>
+      <div class="category-card" onclick="filterByCategory('bags')">👜 Bags</div>
+      <div class="category-card" onclick="filterByCategory('gadgets')">🎧 Gadgets</div>
+      <div class="category-card" onclick="filterByCategory('all')">✨ All Products</div>
     </div>
   </section>
 
+  <!-- Product Section -->
+  <section id="products" class="products-section">
+    <div class="toolbar">
+      <h2 class="section-title">All Products</h2>
+      <div class="filter-controls">
+        <input id="search" type="text" placeholder="🔍 Search products..." />
+        <select id="sort">
+          <option value="default">Sort by: Default</option>
+          <option value="price_asc">Price: Low to High</option>
+          <option value="price_desc">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+    
+    <div id="grid" class="grid"></div>
+  </section>
 
-  <footer>
-    © GenZ Gallery — Made in Bangladesh 🇧🇩
-  </footer>
+  <!-- Product Modal (Popup) -->
+  <div id="productModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" id="closeModal">&times;</span>
+      <div class="modal-image-container">
+        <img id="modalImg" src="" alt="Product">
+      </div>
+      <div class="modal-info">
+        <h2 id="modalTitle">Product Name</h2>
+        <p id="modalPrice">৳0</p>
+        <p id="modalDesc">Description...</p>
+        
+        <div class="variations">
+          <p><strong>Available Sizes:</strong> <span id="modalSizes"></span></p>
+          <p><strong>Status:</strong> <span id="modalStatus" class="status-instock"></span></p>
+        </div>
 
-  <!-- মোবাইলের জন্য স্টিকি বাটন -->
-  <div class="mobile-sticky-bar">
-    <a id="stickyWaBtn" class="sticky-btn wa" target="_blank">
-      <span>💬</span> WhatsApp অর্ডার
-    </a>
-    <a id="stickyCallBtn" class="sticky-btn call">
-      <span>📞</span> কল করুন
-    </a>
+        <div class="modal-actions">
+          <a id="modalWaBtn" class="btn wa" target="_blank">💬 Order via WhatsApp</a>
+          <a id="modalMsgBtn" class="btn msg" target="_blank">💌 Message on Messenger</a>
+        </div>
+      </div>
+    </div>
   </div>
+
+  <!-- Footer -->
+  <footer id="contact" class="footer">
+    <div class="footer-content">
+      <h2>GenZ Gallery</h2>
+      <p>Premium products, delivered across Bangladesh.</p>
+      <div class="social-links">
+        <a href="https://facebook.com/yourpage" target="_blank">Facebook</a>
+        <a id="footerWaBtn" target="_blank">WhatsApp</a>
+      </div>
+      <p class="copyright">© 2024 GenZ Gallery. All rights reserved.</p>
+    </div>
+  </footer>
 
   <script src="products.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
-  
