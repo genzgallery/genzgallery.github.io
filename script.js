@@ -45,16 +45,44 @@ function renderProducts(list) {
   });
 }
 
-// ২. ছবির মডাল ওপেন
+// ২. ছবির মডাল ওপেন (মাল্টিপল ইমেজ স্লাইডারসহ)
 function openImageModal(product) {
   currentProduct = product;
   const images = (product.images && product.images.length > 0) ? product.images : ['https://via.placeholder.com/400?text=No+Image'];
   
-  mainModalImg.src = images[0]; 
+  const mainImg = document.getElementById('mainModalImg');
+  const thumbContainer = document.getElementById('thumbnailContainer');
+  
+  // প্রথম ছবি সেট করা
+  mainImg.src = images[0]; 
+  
+  // থাম্বনেইল তৈরি করা
+  if (thumbContainer) {
+    thumbContainer.innerHTML = ''; // আগের থাম্বনেইল মুছে ফেলা
+    if (images.length > 1) {
+      images.forEach((imgSrc, index) => {
+        const thumb = document.createElement('img');
+        thumb.src = imgSrc;
+        if (index === 0) thumb.classList.add('active'); // প্রথম ছবিটি হাইলাইট
+        
+        // থাম্বনেইলে ক্লিক করলে বড় ছবি পরিবর্তন হবে
+        thumb.onclick = (e) => {
+          e.stopPropagation(); // মডাল বন্ধ হওয়া রোধ করতে
+          mainImg.src = imgSrc;
+          
+          // অ্যাক্টিভ ক্লাস পরিবর্তন
+          const allThumbs = thumbContainer.querySelectorAll('img');
+          allThumbs.forEach(t => t.classList.remove('active'));
+          thumb.classList.add('active');
+        };
+        thumbContainer.appendChild(thumb);
+      });
+    }
+  }
+
   setupOrderLinks(product);
   imageModal.classList.add('show');
 }
-
 // ৩. অর্ডার বাটনের লিংক তৈরি
 function setupOrderLinks(product) {
   const text = `Hi GenZ Gallery, I want to order:\n\nProduct: ${product.name}\nPrice: ৳${product.price}\n\nMy details:\nName: \nPhone: \nAddress: `;

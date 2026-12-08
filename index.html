@@ -64,17 +64,19 @@
     <div id="grid" class="grid"></div>
   </section>
 
-  <!-- ১. Image & Action Modal (ছবি ও বাটন পপ-আপ) -->
+   <!-- ১. Image & Action Modal (ছবি ও বাটন পপ-আপ) -->
   <div id="imageModal" class="modal">
     <div class="modal-content image-modal-content">
       <span class="close-btn" id="closeImgModal">&times;</span>
+      
       <div class="modal-image-container">
         <img id="mainModalImg" src="" alt="Product">
+        <!-- ⭐️ এই লাইনটি মিসিং ছিল (থাম্বনেইল কন্টেইনার) -->
+        <div class="thumbnail-container" id="thumbnailContainer"></div>
       </div>
-           <div class="action-buttons">
+
+      <div class="action-buttons">
         <button id="detailsBtn" class="btn black-btn">Product Details</button>
-        
-        <!-- অর্ডার অপশন (শুধু WhatsApp, Facebook Page, Messenger) -->
         <a id="orderWaBtn" class="btn wa" target="_blank">💬 Order on WhatsApp</a>
         <a id="orderFbBtn" class="btn fb" target="_blank">📘 Message on Facebook Page</a>
         <a id="orderMsgBtn" class="btn msg" target="_blank">💌 Message on Messenger</a>
