@@ -31,23 +31,28 @@
     </div>
   </header>
 
-  <!-- Categories Section -->
+   <!-- Categories Section -->
   <section id="categories" class="categories-section">
     <h2 class="section-title">Shop by Category</h2>
     <div class="category-grid">
-      <div class="category-card" onclick="filterByCategory('watches')">⌚ Watches</div>
-      <div class="category-card" onclick="filterByCategory('bags')">👜 Bags</div>
-      <div class="category-card" onclick="filterByCategory('gadgets')">🎧 Gadgets</div>
-      <div class="category-card" onclick="filterByCategory('all')">✨ All Products</div>
+      <a href="javascript:void(0)" class="category-card" onclick="filterByCategory('watches')">⌚ Watches</a>
+      <a href="javascript:void(0)" class="category-card" onclick="filterByCategory('headphones')">🎧 Headphones</a>
+      <a href="javascript:void(0)" class="category-card" onclick="filterByCategory('earbuds')">🎵 Earbuds</a>
+      <a href="javascript:void(0)" class="category-card" onclick="filterByCategory('aesthetic')">✨ Aesthetic</a>
+      <a href="javascript:void(0)" class="category-card" onclick="filterByCategory('gadgets')">🔌 Gadgets</a>
+      <a href="javascript:void(0)" class="category-card" onclick="filterByCategory('all')">🛒 All Products</a>
     </div>
   </section>
 
   <!-- Product Section -->
-  <section id="products" class="products-section">
-    <div class="toolbar">
-      <h2 class="section-title">All Products</h2>
-      <div class="filter-controls">
-        <input id="search" type="text" placeholder="🔍 Search products..." />
+ <select id="category">
+  <option value="all">All Categories</option>
+  <option value="watches">Watches</option>
+  <option value="bags">Earbuds</option>
+  <option value="gadgets">Gadgets</option>
+   <option value="gadgets">Aesthetic</option>
+  <option value="shoes">Headphones</option> <!-- নতুন যোগ হলো -->
+</select>
         <select id="sort">
           <option value="default">Sort by: Default</option>
           <option value="price_asc">Price: Low to High</option>
@@ -59,43 +64,55 @@
     <div id="grid" class="grid"></div>
   </section>
 
-  <!-- Product Modal (Popup) -->
-  <div id="productModal" class="modal">
-    <div class="modal-content">
-      <span class="close-btn" id="closeModal">&times;</span>
-      
+  <!-- ১. Image & Action Modal (ছবি ও বাটন পপ-আপ) -->
+  <div id="imageModal" class="modal">
+    <div class="modal-content image-modal-content">
+      <span class="close-btn" id="closeImgModal">&times;</span>
       <div class="modal-image-container">
-        <img id="modalImg" src="" alt="Product">
-        <div class="thumbnail-container" id="thumbnailContainer"></div>
+        <img id="mainModalImg" src="" alt="Product">
       </div>
+           <div class="action-buttons">
+        <button id="detailsBtn" class="btn black-btn">Product Details</button>
+        
+        <!-- অর্ডার অপশন (শুধু WhatsApp, Facebook Page, Messenger) -->
+        <a id="orderWaBtn" class="btn wa" target="_blank">💬 Order on WhatsApp</a>
+        <a id="orderFbBtn" class="btn fb" target="_blank">📘 Message on Facebook Page</a>
+        <a id="orderMsgBtn" class="btn msg" target="_blank">💌 Message on Messenger</a>
+      </div>
+    </div>
+  </div>
 
-      <div class="modal-info">
-        <h2 id="modalTitle">Product Name</h2>
-        <p id="modalPrice">৳0</p>
-        <p id="modalDesc">Description...</p>
+  <!-- ২. Product Details Modal (বিস্তারিত তথ্য পপ-আপ) -->
+  <div id="detailsModal" class="modal">
+    <div class="modal-content details-modal-content">
+      <span class="close-btn" id="closeDetailsModal">&times;</span>
+      <div class="details-info">
+        <h2 id="detailTitle">Product Name</h2>
+        <p id="detailPrice">৳0</p>
+        <p id="detailDesc" class="desc-text">Description...</p>
         
         <div class="variations">
-          <p><strong>Available Sizes:</strong> <span id="modalSizes"></span></p>
-          <p><strong>Status:</strong> <span id="modalStatus" class="status-instock"></span></p>
-        </div>
-
-        <div class="modal-actions">
-          <a id="modalWaBtn" class="btn wa" target="_blank">💬 Order via WhatsApp</a>
-          <a id="modalMsgBtn" class="btn msg" target="_blank">💌 Message on Messenger</a>
+          <p><strong>Sizes/Colors:</strong> <span id="detailSizes"></span></p>
+          <p><strong>Status:</strong> <span id="detailStatus"></span></p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Footer -->
+   <!-- Footer (Homepage 5 Social Links) -->
   <footer id="contact" class="footer">
     <div class="footer-content">
       <h2>GenZ Gallery</h2>
       <p>Premium products, delivered across Bangladesh.</p>
-      <div class="social-links">
-        <a href="https://facebook.com/yourpage" target="_blank">Facebook</a>
-        <a id="footerWaBtn" target="_blank">WhatsApp</a>
+      
+      <div class="social-links-grid">
+        <a href="https://wa.me/8801410678070" target="_blank">💬 WhatsApp</a>
+        <a href="https://www.facebook.com/GenZGallery.bd" target="_blank">📘 Facebook Page</a>
+        <a href="https://www.facebook.com/groups/genzgallery.bd/" target="_blank">👥 Facebook Group</a>
+        <a href="https://www.instagram.com/genzgallery.bd" target="_blank">📸 Instagram</a>
+        <a href="https://tiktok.com/@genzgallery.bd" target="_blank">🎵 TikTok</a>
       </div>
+
       <p class="copyright">© 2024 GenZ Gallery. All rights reserved.</p>
     </div>
   </footer>
