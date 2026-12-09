@@ -14,9 +14,13 @@
   <!-- Navigation -->
   <nav class="navbar">
     <div class="nav-container">
-            <a href="#" class="logo">
+                  <!-- লোগো এবং লেখা -->
+      <a href="#" class="logo">
         <img src="images/logo.jpg" alt="GenZ Gallery Logo" class="logo-img">
-        <span>GenZ <i>Gallery</i></span>
+        <div class="logo-text">
+          <span>GenZ</span>
+          <i>Gallery</i>
+        </div>
       </a>
       <div class="nav-links">
         <a href="#products">Shop</a>
@@ -77,19 +81,25 @@
         <div class="thumbnail-container" id="thumbnailContainer"></div>
       </div>
 
-            <div class="action-buttons">
-        <button id="detailsBtn" class="btn black-btn">Product Details</button>
+                    <div class="action-buttons">
+        <button id="detailsBtn" class="btn black-btn"><i class="fas fa-info-circle"></i> Product Details</button>
         
-        <!-- FontAwesome আইকন যুক্ত বাটন -->
-        <a id="orderWaBtn" class="btn wa" target="_blank">
-          <i class="fab fa-whatsapp"></i> WhatsApp
+        <!-- বড় Messenger বাটন -->
+        <a id="orderMsgBtn" class="btn msg-large" target="_blank">
+          <i class="fab fa-facebook-messenger"></i> Order on Messenger
         </a>
-        <a id="orderFbBtn" class="btn fb" target="_blank">
-          <i class="fab fa-facebook"></i> Facebook
-        </a>
-        <a id="orderMsgBtn" class="btn msg" target="_blank">
-          <i class="fab fa-facebook-messenger"></i> Messenger
-        </a>
+        
+        <!-- ছোট Contact বাটন (পাশাপাশি: WhatsApp এবং Facebook) -->
+        <div class="secondary-contacts">
+          <a id="orderWaBtn" class="btn wa-small" target="_blank">
+            <i class="fab fa-whatsapp"></i> WhatsApp
+          </a>
+          <a id="orderFbBtn" class="btn fb-small" target="_blank">
+            <i class="fab fa-facebook"></i> Facebook
+          </a>
+        </div>
+      </div>
+      </div>
       </div>
     </div>
   </div>

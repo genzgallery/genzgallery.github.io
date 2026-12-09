@@ -1,18 +1,21 @@
 /* =========================================
-   GENZ GALLERY - PROFESSIONAL PREMIUM UI
+   GENZ GALLERY - POLISHED PREMIUM UI
 ========================================= */
 
 :root {
-  --primary: #111111;          
+  /* Color Palette */
+  --bg-base: #FAF9F6;          /* সফট ক্রিম */
+  --primary: #111111;          /* ডিপ ব্ল্যাক */
   --accent: #A38C75;           /* গোল্ডেন-ব্রাউন */
-  --accent-green: #2E7D32;     
-  --bg-base: #FAF9F6;          /* সফট ক্রিম ব্যাকগ্রাউন্ড */
-  --text-main: #1A1A1A;
+  --accent-green: #2E7D32;     /* সফট সবুজ */
   --text-muted: #666666;
   --card-bg: #FFFFFF;
   --border-color: rgba(0, 0, 0, 0.06);
+  
+  /* Shadows */
   --shadow-sm: 0 4px 12px rgba(0,0,0,0.03);
-  --shadow-md: 0 12px 30px rgba(0,0,0,0.06);
+  --shadow-md: 0 10px 25px rgba(0,0,0,0.06);
+  --shadow-lg: 0 20px 40px rgba(163, 140, 117, 0.15);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -20,250 +23,404 @@
 body { 
   font-family: 'Inter', -apple-system, sans-serif; 
   background-color: var(--bg-base);
-  background-image: 
-    radial-gradient(circle at 10% 20%, rgba(230, 220, 205, 0.3) 0%, transparent 40%),
-    radial-gradient(circle at 90% 80%, rgba(220, 230, 220, 0.3) 0%, transparent 40%);
-  background-attachment: fixed;
-  color: var(--text-main); 
+  color: var(--primary); 
   line-height: 1.6; 
   overflow-x: hidden; 
-  padding-bottom: 80px;
   -webkit-font-smoothing: antialiased;
 }
+
 a { text-decoration: none; color: inherit; }
 
 /* =========================================
-   PROFESSIONAL NAVBAR & LOGO (Mobile Optimized)
+   ANIMATIONS
 ========================================= */
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulseGlow { 0% { box-shadow: 0 0 0 0 rgba(163, 140, 117, 0.4); } 70% { box-shadow: 0 0 0 10px rgba(163, 140, 117, 0); } 100% { box-shadow: 0 0 0 0 rgba(163, 140, 117, 0); } }
+@keyframes modalPop { 0% { opacity: 0; transform: scale(0.95) translateY(20px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
 
+/* =========================================
+   NAVBAR
+========================================= */
 .navbar { 
-  background: rgba(250, 249, 246, 0.95); 
+  background: rgba(250, 249, 246, 0.9); 
   backdrop-filter: blur(15px); 
-  position: sticky; top: 0; z-index: 100; 
+  position: sticky; 
+  top: 0; z-index: 100; 
   border-bottom: 1px solid var(--border-color); 
-  box-shadow: 0 2px 10px rgba(0,0,0,0.02); /* হালকা শ্যাডো যুক্ত করা হলো */
+  animation: fadeInDown 0.6s ease-out;
 }
-
 .nav-container { 
-  max-width: 1200px; margin: 0 auto; padding: 12px 20px; 
+  max-width: 1200px; margin: 0 auto; padding: 15px 20px; 
   display: flex; justify-content: space-between; align-items: center; 
 }
-
-/* লোগো কন্টেইনার */
 .logo { 
-  display: flex; 
-  align-items: center; 
-  gap: 12px; /* ছবি এবং লেখার মাঝে দূরত্ব */
-  font-size: 1.4rem; 
-  font-weight: 900; 
-  color: var(--primary); 
-  letter-spacing: -0.5px;
+  display: flex; align-items: center; gap: 12px;
+  font-size: 1.4rem; font-weight: 800; color: var(--primary); 
 }
-
-/* লোগো ছবি */
-.logo-img {
-  width: 50px;  /* মোবাইলে লোগো স্পষ্ট দেখানোর জন্য সাইজ বাড়ানো হলো */
-  height: 50px; 
-  object-fit: contain; 
-  border-radius: 50%; /* যদি লোগো গোল করে চান */
-  /* background: #fff; */ /* লোগোর ব্যাকগ্রাউন্ড সাদা করতে চাইলে এটি চালু করুন */
+.logo-img { width: 45px; height: 45px; object-fit: cover; border-radius: 50%; }
+.logo-text i { color: var(--accent); font-family: Georgia, serif; font-weight: 400; }
+.nav-links a { 
+  margin-left: 24px; font-weight: 600; color: var(--text-muted); font-size: 0.95rem; 
+  transition: color 0.3s ease;
 }
-
-.logo i {
-  color: var(--accent); 
-  font-family: Georgia, serif; 
-  font-weight: 400;
-}
-
-/* মোবাইলের জন্য আরেকটু স্পেসিফিক অ্যাডজাস্টমেন্ট */
-@media (max-width: 767px) {
-  .nav-container {
-    padding: 10px 15px; /* মোবাইলে পাশের স্পেসিং একটু কমানো হলো */
-  }
-  .logo {
-    font-size: 1.3rem; /* মোবাইলে লেখার সাইজ */
-    gap: 10px;
-  }
-  .logo-img {
-    width: 45px; /* মোবাইলে লোগো ৪৫ পিক্সেল, যা একদম পারফেক্ট দেখাবে */
-    height: 45px;
-  }
-}
+.nav-links a:hover { color: var(--primary); }
 
 /* =========================================
    HERO SECTION
 ========================================= */
-.hero { padding: 70px 20px 50px; text-align: center; position: relative; overflow: hidden; }
-.hero::before {
-  content: ""; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
-  background: 
-    radial-gradient(circle at 50% 50%, rgba(163, 140, 117, 0.1) 0%, transparent 40%),
-    radial-gradient(circle at 80% 20%, rgba(46, 125, 50, 0.08) 0%, transparent 40%);
-  animation: auroraMove 15s ease-in-out infinite alternate; z-index: 0; pointer-events: none;
+.hero { 
+  padding: 80px 20px 60px; 
+  text-align: center; 
+  position: relative;
+  background-image: radial-gradient(circle at 50% 50%, rgba(163, 140, 117, 0.08) 0%, transparent 50%);
 }
-@keyframes auroraMove {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(5%, 5%) scale(1.1); }
-}
-.hero-content { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+.hero-content { max-width: 700px; margin: 0 auto; }
 .hero-content .badge {
   display: inline-block; background: rgba(163, 140, 117, 0.1); color: var(--accent);
-  padding: 6px 16px; border-radius: 50px; font-size: 0.8rem; font-weight: 700;
-  letter-spacing: 1px; margin-bottom: 20px; animation: pulseGlow 2.5s infinite;
-}
-@keyframes pulseGlow {
-  0% { box-shadow: 0 0 0 0 rgba(163, 140, 117, 0.3); }
-  70% { box-shadow: 0 0 0 10px rgba(163, 140, 117, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(163, 140, 117, 0); }
+  padding: 8px 20px; border-radius: 50px; font-size: 0.85rem; font-weight: 700;
+  letter-spacing: 1px; margin-bottom: 24px; animation: pulseGlow 2.5s infinite;
 }
 .hero-content h2 { 
-  font-size: 2.4rem; font-weight: 800; margin-bottom: 15px; color: var(--primary); 
-  letter-spacing: -1px; line-height: 1.2;
+  font-size: 3rem; font-weight: 800; margin-bottom: 16px; color: var(--primary); 
+  letter-spacing: -1.5px; line-height: 1.1; animation: fadeInUp 0.8s ease-out 0.1s both;
 }
-.hero-content h2 i { color: var(--accent); font-family: Georgia, serif; }
-.hero-content p { font-size: 1rem; color: var(--text-muted); margin-bottom: 30px; }
+.hero-content h2 span { color: var(--accent); font-family: Georgia, serif; font-style: italic; font-weight: 400; }
+.hero-content p { 
+  font-size: 1.1rem; color: var(--text-muted); margin-bottom: 32px; 
+  animation: fadeInUp 0.8s ease-out 0.2s both;
+}
 .hero-btn { 
-  display: inline-block; background: var(--primary); color: #fff; padding: 14px 36px; 
-  border-radius: 50px; font-weight: 600; font-size: 0.95rem; 
-  transition: all 0.3s ease; box-shadow: var(--shadow-md);
+  display: inline-block; background: var(--primary); color: #fff; padding: 16px 40px; 
+  border-radius: 50px; font-weight: 600; font-size: 1rem; 
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+  box-shadow: var(--shadow-md);
+  animation: fadeInUp 0.8s ease-out 0.3s both;
 }
-.hero-btn:hover { background: var(--accent-green); transform: translateY(-3px); }
+.hero-btn:hover { 
+  background: var(--accent-green); transform: translateY(-4px); 
+  box-shadow: 0 15px 30px rgba(46, 125, 50, 0.2); 
+}
 
 /* =========================================
-   CATEGORIES & PRODUCTS
+   CATEGORIES & TOOLBAR
 ========================================= */
 .categories-section { max-width: 1200px; margin: 20px auto 40px; padding: 0 20px; }
-.section-title { font-size: 1.3rem; font-weight: 800; margin-bottom: 20px; color: var(--primary); }
-.category-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+.section-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 24px; color: var(--primary); letter-spacing: -0.5px; }
+.category-grid { display: flex; flex-wrap: wrap; gap: 12px; }
 .category-card { 
-  display: inline-block; background: var(--card-bg); padding: 10px 20px; 
-  border-radius: 50px; font-weight: 600; font-size: 0.85rem; cursor: pointer; 
+  display: inline-block; background: var(--card-bg); padding: 12px 24px; text-align: center; 
+  border-radius: 50px; font-weight: 600; font-size: 0.95rem; cursor: pointer; 
   border: 1px solid var(--border-color); transition: all 0.3s ease; color: var(--text-muted); 
   box-shadow: var(--shadow-sm);
 }
-.category-card:hover { border-color: var(--accent); color: #fff; background: var(--accent); }
+.category-card:hover { 
+  border-color: var(--accent); color: #fff; background: var(--accent); 
+  transform: translateY(-3px); box-shadow: var(--shadow-lg); 
+}
 
-.products-section { max-width: 1200px; margin: 0 auto 50px; padding: 0 20px; }
-.toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 25px; gap: 15px; }
-.filter-controls { display: flex; gap: 10px; flex-wrap: wrap; width: 100%; max-width: 500px; }
+.products-section { max-width: 1200px; margin: 0 auto 60px; padding: 0 20px; }
+.toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 30px; gap: 20px; }
+.filter-controls { display: flex; gap: 12px; flex-wrap: wrap; width: 100%; max-width: 500px; }
 .filter-controls input, .filter-controls select { 
-  flex: 1; min-width: 140px; padding: 12px 16px; border: 1px solid var(--border-color); 
-  border-radius: 12px; font-family: inherit; font-size: 0.9rem; outline: none; 
+  flex: 1; min-width: 160px; padding: 14px 20px; border: 1px solid var(--border-color); 
+  border-radius: 14px; font-family: inherit; font-size: 0.95rem; outline: none; 
   background: var(--card-bg); box-shadow: var(--shadow-sm); 
+  transition: all 0.3s ease; color: var(--primary);
+}
+.filter-controls input:focus, .filter-controls select:focus { 
+  border-color: var(--accent); box-shadow: 0 0 0 4px rgba(163, 140, 117, 0.1); 
 }
 
 /* =========================================
-   PRODUCT CARDS
+   PRODUCT GRID & CARDS
 ========================================= */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 30px; }
+
 .card { 
-  background: var(--card-bg); border-radius: 20px; overflow: hidden; 
+  background: var(--card-bg); border-radius: 24px; overflow: hidden; 
   border: 1px solid var(--border-color); display: flex; flex-direction: column; 
-  box-shadow: var(--shadow-sm); transition: all 0.3s ease;
+  box-shadow: var(--shadow-md);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
-.card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
-.card img { width: 100%; height: 250px; object-fit: cover; background: #F5F5F5; }
-.card-body { padding: 15px; display: flex; flex-direction: column; flex-grow: 1; }
-.card-body h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 5px; color: var(--primary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.card-body .price { font-size: 1.2rem; font-weight: 800; color: var(--accent-green); margin-bottom: 15px; }
+.card:hover { 
+  transform: translateY(-8px); 
+  box-shadow: var(--shadow-lg); 
+  border-color: rgba(163, 140, 117, 0.3);
+}
+.card img { width: 100%; height: 280px; object-fit: cover; background: #F5F5F5; transition: transform 0.6s ease; }
+.card:hover img { transform: scale(1.05); }
+
+.card-body { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; background: #fff; }
+.card-body h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; color: var(--primary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card-body .price { font-size: 1.3rem; font-weight: 800; color: var(--accent-green); margin-bottom: 18px; }
+
 .view-details-btn { 
-  display: block; width: 100%; padding: 12px; margin-top: auto; 
-  background-color: transparent; color: var(--primary); border: 1px solid var(--border-color); 
-  border-radius: 10px; font-size: 0.85rem; font-weight: 700; cursor: pointer; 
+  display: block; width: 100%; padding: 14px; margin-top: auto; 
+  background-color: transparent; color: var(--primary); border: 1.5px solid var(--border-color); 
+  border-radius: 12px; font-size: 0.95rem; font-weight: 700; 
+  cursor: pointer; font-family: inherit; transition: all 0.3s ease;
 }
-.card:hover .view-details-btn { background-color: var(--primary); color: #fff; }
+.card:hover .view-details-btn { background-color: var(--primary); color: #fff; border-color: var(--primary); }
 
 /* =========================================
-   MODALS & BUTTONS
+   MODALS (Compact & Premium Redesign)
 ========================================= */
+
 .modal { 
-  display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
-  background: rgba(0,0,0,0.6); z-index: 1000; align-items: center; justify-content: center; 
-  padding: 20px; backdrop-filter: blur(5px); 
+  display: none; 
+  position: fixed; 
+  top: 0; left: 0; 
+  width: 100%; height: 100%; 
+  background: rgba(0,0,0,0.6); 
+  z-index: 1000; 
+  align-items: center; 
+  justify-content: center; 
+  padding: 20px; 
+  backdrop-filter: blur(8px); 
 }
 .modal.show { display: flex; }
-.modal-content { 
-  background: #fff; border-radius: 24px; width: 100%; max-width: 450px; 
-  max-height: 90vh; overflow-y: auto; position: relative; display: flex; flex-direction: column; 
-  animation: modalPop 0.3s ease-out;
-}
-@keyframes modalPop { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-.close-btn { 
-  position: absolute; top: 15px; right: 15px; font-size: 20px; cursor: pointer; color: var(--primary); 
-  z-index: 10; background: #fff; border-radius: 50%; width: 36px; height: 36px; 
-  display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm); 
-}
-.modal-image-container { position: relative; width: 100%; height: 380px; background: #F5F5F5; display: flex; align-items: center; justify-content: center; }
-#mainModalImg { width: 100%; height: 100%; object-fit: contain; }
-.thumbnail-container { position: absolute; bottom: 15px; display: flex; gap: 8px; background: rgba(255, 255, 255, 0.9); padding: 6px 12px; border-radius: 20px; }
-.thumbnail-container img { width: 45px; height: 45px; object-fit: cover; border-radius: 8px; cursor: pointer; border: 2px solid transparent; }
-.thumbnail-container img.active { border-color: var(--accent); }
 
-.action-buttons { display: flex; flex-direction: column; gap: 10px; padding: 20px; }
-.btn { 
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 14px; border-radius: 12px; font-weight: 600; font-size: 0.95rem; 
-  border: none; cursor: pointer; transition: all 0.3s ease; color: #fff;
+.modal-content { 
+  background: #fff; 
+  border-radius: 20px; 
+  width: 100%; 
+  max-width: 380px; /* আগের চেয়ে কমপ্যাক্ট */
+  max-height: 85vh; 
+  overflow-y: auto; 
+  position: relative; 
+  display: flex; 
+  flex-direction: column; 
+  animation: modalPop 0.3s ease-out;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
 }
-.btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
-.btn.black-btn { background: var(--primary); }
-.btn.wa { background: #25D366; }
-.btn.fb { background: #1877F2; }
-.btn.msg { background: #0084FF; }
-.btn i { font-size: 1.1rem; }
+
+@keyframes modalPop { 
+  0% { opacity: 0; transform: scale(0.95) translateY(20px); } 
+  100% { opacity: 1; transform: scale(1) translateY(0); } 
+}
+
+.close-btn { 
+  position: absolute; 
+  top: 12px; 
+  right: 12px; 
+  font-size: 16px; 
+  cursor: pointer; 
+  color: #333; 
+  z-index: 10; 
+  background: rgba(255,255,255,0.9); 
+  border-radius: 50%; 
+  width: 30px; 
+  height: 30px; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15); 
+  backdrop-filter: blur(4px);
+  transition: background 0.2s;
+}
+.close-btn:hover { background: #fff; }
+
+.modal-image-container { 
+  position: relative; 
+  width: 100%; 
+  height: 320px; /* আগের ৪০০ থেকে কমিয়ে ৩২০ করা হলো */
+  background: #F9F8F6; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  overflow: hidden; 
+  border-radius: 20px 20px 0 0;
+}
+#mainModalImg { 
+  width: 100%; 
+  height: 100%; 
+  object-fit: contain; 
+  cursor: default; 
+}
+
+.thumbnail-container { 
+  position: absolute; 
+  bottom: 15px; 
+  display: flex; 
+  gap: 8px; 
+  background: rgba(255, 255, 255, 0.9); 
+  padding: 6px 10px; 
+  border-radius: 20px; 
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1); 
+  overflow-x: auto; 
+  max-width: 90%; 
+  backdrop-filter: blur(4px); 
+}
+.thumbnail-container img { 
+  width: 40px; 
+  height: 40px; 
+  object-fit: cover; 
+  border-radius: 6px; 
+  cursor: pointer; 
+  border: 2px solid transparent; 
+  transition: all 0.2s; 
+}
+.thumbnail-container img:hover, 
+.thumbnail-container img.active { 
+  border-color: var(--accent); 
+  transform: scale(1.05); 
+}
+
+/* =========================================
+   MODAL ACTION BUTTONS (Messenger Primary)
+========================================= */
+
+.action-buttons { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 10px; 
+  padding: 20px; 
+}
+
+.btn { 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  gap: 8px; 
+  text-align: center; 
+  padding: 12px; 
+  border-radius: 10px; 
+  color: #fff; 
+  font-weight: 600; 
+  text-decoration: none; 
+  font-size: 0.9rem; 
+  border: none; 
+  cursor: pointer; 
+  transition: all 0.3s ease; 
+  width: 100%;
+}
+.btn:hover { 
+  transform: translateY(-2px); 
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1); 
+}
+.btn:active { transform: scale(0.97); }
+
+/* Details বাটন */
+.btn.black-btn { 
+  background: #F4F4F4; 
+  color: #111; 
+}
+.btn.black-btn:hover { background: #E8E8E8; }
+
+/* বড় Messenger বাটন */
+.btn.msg-large {
+  background: #0084FF; /* Messenger নীল */
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+/* ছোট কন্টাক্ট বাটন (পাশাপাশি) */
+.secondary-contacts {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+.btn.wa-small, .btn.fb-small {
+  flex: 1;
+  font-size: 0.8rem;
+  padding: 10px;
+}
+
+/* ছোট WhatsApp বাটন */
+.btn.wa-small { background: #25D366; }
+/* ছোট Facebook বাটন */
+.btn.fb-small { background: #1877F2; }
 
 .details-modal-content { padding: 30px 20px; }
-.details-info h2 { font-size: 1.5rem; margin-bottom: 8px; font-weight: 800; }
-#detailPrice { font-size: 1.4rem; color: var(--accent-green); font-weight: 800; margin-bottom: 15px; }
-.desc-text { color: var(--text-muted); margin-bottom: 20px; font-size: 0.95rem; }
-.variations { background: #F8F9FA; padding: 15px; border-radius: 12px; font-size: 0.9rem; }
+.details-info h2 { font-size: 1.4rem; margin-bottom: 6px; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; }
+#detailPrice { font-size: 1.3rem; color: var(--accent-green); font-weight: 800; margin-bottom: 15px; }
+.desc-text { color: var(--text-muted); margin-bottom: 20px; font-size: 0.95rem; line-height: 1.6; }
+.variations { background: #F9F8F6; padding: 15px; border-radius: 12px; font-size: 0.9rem; border: 1px solid var(--border-color); }
+.variations p { margin-bottom: 8px; }
+
+/* মোবাইলের জন্য আরও কমপ্যাক্ট */
+@media (max-width: 767px) {
+  .modal { padding: 0; align-items: flex-end; }
+  .modal-content { 
+    max-width: 100%; 
+    border-radius: 20px 20px 0 0; 
+    max-height: 90vh; 
+  }
+  .modal-image-container { 
+    height: 40vh; 
+    min-height: 250px;
+    border-radius: 20px 20px 0 0; 
+  }
+  .action-buttons { padding: 15px; }
+}
 
 /* =========================================
-   FOOTER & STICKY BAR
+   FOOTER
 ========================================= */
-.footer { background: #fff; padding: 40px 20px; text-align: center; border-top: 1px solid var(--border-color); }
-.footer h2 { font-size: 1.4rem; margin-bottom: 8px; font-weight: 800; }
-.footer p { color: var(--text-muted); margin-bottom: 20px; font-size: 0.9rem; }
-.social-links-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 20px; }
-.social-links-grid a { padding: 10px 16px; background: #F8F9FA; color: var(--primary); font-weight: 600; border-radius: 10px; font-size: 0.85rem; border: 1px solid var(--border-color); }
-.social-links-grid a:hover { background: var(--accent); color: #fff; }
-.copyright { font-size: 0.8rem; color: var(--text-muted); }
+.footer { background: rgba(250, 249, 246, 0.5); padding: 60px 20px 40px; text-align: center; border-top: 1px solid var(--border-color); backdrop-filter: blur(20px); }
+.footer h2 { font-size: 1.6rem; margin-bottom: 10px; font-weight: 800; color: var(--primary); }
+.footer p { color: var(--text-muted); margin-bottom: 30px; font-size: 1rem; }
+.social-links-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 30px; }
+.social-links-grid a { 
+  display: inline-block; padding: 12px 20px; background: var(--card-bg); color: var(--primary); 
+  font-weight: 600; border-radius: 12px; border: 1px solid var(--border-color); 
+  transition: all 0.3s ease; font-size: 0.9rem; box-shadow: var(--shadow-sm);
+}
+.social-links-grid a:hover { background: var(--accent); color: #fff; transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.copyright { font-size: 0.85rem; color: var(--text-muted); }
 
+/* =========================================
+   MOBILE STICKY BOTTOM BAR
+========================================= */
 .mobile-sticky-bar {
   display: none; position: fixed; bottom: 0; left: 0; width: 100%;
-  background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
-  padding: 10px 15px; box-shadow: 0 -4px 15px rgba(0,0,0,0.05);
-  z-index: 999; gap: 10px;
+  background: rgba(250, 249, 246, 0.95); backdrop-filter: blur(20px);
+  padding: 12px 20px; box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+  z-index: 999; gap: 12px; border-top: 1px solid var(--border-color);
 }
 .sticky-btn {
-  flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
-  padding: 12px; border-radius: 12px; font-weight: 700; font-size: 0.9rem; color: #fff;
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 14px; border-radius: 12px; font-weight: 700; font-size: 0.95rem;
+  text-decoration: none; transition: all 0.2s ease;
 }
-.sticky-btn.wa { background: #25D366; }
-.sticky-btn.shop { background: var(--primary); }
+.sticky-btn:active { transform: scale(0.95); }
+.sticky-btn.wa { background: #25D366; color: #fff; }
+.sticky-btn.shop { background: var(--primary); color: #fff; }
 
 /* =========================================
-   MOBILE RESPONSIVENESS
+   RESPONSIVENESS (Mobile First Focus)
 ========================================= */
 @media (min-width: 768px) {
-  .grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 30px; }
   .mobile-sticky-bar { display: none; }
   body { padding-bottom: 0; }
 }
 
 @media (max-width: 767px) {
   .mobile-sticky-bar { display: flex; }
-  .hero-content h2 { font-size: 2rem; }
-  .toolbar { flex-direction: column; align-items: flex-start; }
-  .filter-controls { flex-direction: column; }
+  
+  /* Typography Adjustments */
+  .hero { padding: 50px 20px 40px; }
+  .hero-content h2 { font-size: 2.2rem; }
+  .hero-content p { font-size: 1rem; }
+  
+  /* Search Bar Layout */
+  .toolbar { flex-direction: column; align-items: flex-start; gap: 15px; }
+  .filter-controls { max-width: 100%; flex-direction: column; }
   .filter-controls input, .filter-controls select { width: 100%; }
-  .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .card img { height: 170px; }
+  
+  /* Product Grid 2 Columns */
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+  .card img { height: 180px; }
   .card-body { padding: 12px; }
-  .card-body h3 { font-size: 0.85rem; }
-  .card-body .price { font-size: 1rem; margin-bottom: 10px; }
-  .view-details-btn { padding: 8px; font-size: 0.8rem; }
+  .card-body h3 { font-size: 0.9rem; }
+  .card-body .price { font-size: 1.1rem; margin-bottom: 12px; }
+  .view-details-btn { padding: 10px; font-size: 0.8rem; }
+  
+  /* Bottom Sheet Modal */
   .modal { padding: 0; align-items: flex-end; }
-  .modal-content { border-radius: 24px 24px 0 0; max-height: 90vh; }
-  .modal-image-container { height: 45vh; }
+  .modal-content { border-radius: 28px 28px 0 0; max-height: 92vh; width: 100%; }
+  .modal-image-container { height: 45vh; border-radius: 28px 28px 0 0; }
+  .action-buttons { padding: 20px 20px 30px; }
+  .details-modal-content { padding: 30px 20px 40px; }
 }

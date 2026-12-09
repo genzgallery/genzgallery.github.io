@@ -312,6 +312,22 @@ const products = [
       "images/101.jpg"
     ]
   },
+   {
+    id: 102,
+    name: "Urban Tote Bag",
+    price: 1200,
+    category: "headphones",
+    desc: "Spacious and stylish canvas tote bag for everyday use.",
+    sizes: ["Standard"],
+    status: "In Stock",
+    images: [
+      "images/102.jpg",
+      "images/103.jpg",
+      "images/104.jpg",
+      "images/105.jpg",
+      "images/106.jpg"
+    ]
+  },
     {
     id: 46,
     name: "Urban Tote Bag",
