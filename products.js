@@ -894,5 +894,5 @@ const products = [
 
 const contacts = {
   whatsapp: "8801410678070", // আপনার আসল নম্বর দিন
-  messenger: "genzgallery"   // আপনার ফেসবুক পেজের নাম দিন
+  messenger: "https://m.me/genzgallery.bd"   // আপনার ফেসবুক পেজের নাম দিন
 };
