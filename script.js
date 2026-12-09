@@ -185,3 +185,27 @@ window.filterByCategory = function(cat) {
 
 // ৭. প্রথমবার লোড
 applyFilters();
+
+// =========================================
+// PREMIUM MOUSE TRACKING ANIMATION
+// =========================================
+document.addEventListener('mousemove', (e) => {
+  const hero = document.querySelector('.hero');
+  if (hero) {
+    const x = e.clientX;
+    const y = e.clientY;
+    hero.style.setProperty('--mouse-x', `${x}px`);
+    hero.style.setProperty('--mouse-y', `${y}px`);
+  }
+});
+
+// মোবাইলে টাচ করার সময়ও গ্লো মুভ করবে
+document.addEventListener('touchmove', (e) => {
+  const hero = document.querySelector('.hero');
+  if (hero && e.touches.length > 0) {
+    const x = e.touches[0].clientX;
+    const y = e.touches[0].clientY;
+    hero.style.setProperty('--mouse-x', `${x}px`);
+    hero.style.setProperty('--mouse-y', `${y}px`);
+  }
+}, { passive: true });

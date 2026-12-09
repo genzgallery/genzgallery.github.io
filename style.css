@@ -424,3 +424,203 @@ a { text-decoration: none; color: inherit; }
   .action-buttons { padding: 20px 20px 30px; }
   .details-modal-content { padding: 30px 20px 40px; }
 }
+/* =========================================
+   MOBILE FIXES (Navbar & Modal Buttons)
+========================================= */
+
+/* ১. মোবাইল নেভবার ফিক্স (মেনু যাতে ভেঙে না যায়) */
+@media (max-width: 767px) {
+  .nav-container { 
+    flex-direction: column; /* লোগো ওপরে, মেনু নিচে থাকবে */
+    padding: 10px 15px; 
+    gap: 10px; 
+  }
+  .logo { 
+    font-size: 1.2rem; 
+  }
+  .nav-links { 
+    display: flex; 
+    gap: 15px; /* মেনুর মাঝে দূরত্ব */
+    flex-wrap: nowrap;
+    width: 100%;
+    justify-content: center; /* মেনু মাঝখানে থাকবে */
+  }
+  .nav-links a { 
+    margin-left: 0; 
+    font-size: 0.85rem; 
+    padding: 5px;
+  }
+}
+
+/* ২. মডালের বাটন ফিক্স (লেখা যাতে সাদা হয়ে না যায়) */
+.action-buttons { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 10px; 
+  padding: 15px; 
+  background: #fff;
+}
+
+.btn { 
+  display: flex !important; 
+  align-items: center; 
+  justify-content: center; 
+  gap: 8px; 
+  padding: 12px; 
+  border-radius: 10px; 
+  color: #fff !important; /* লেখা সবসময় সাদা দেখাবে */
+  font-weight: 600; 
+  font-size: 0.9rem; 
+  border: none; 
+  width: 100%;
+  opacity: 1 !important;
+}
+
+/* Details বাটন */
+.btn.black-btn { 
+  background: #F4F4F4 !important; 
+  color: #111 !important; /* Details এর লেখা কালো থাকবে */
+}
+
+/* বড় Messenger বাটন */
+.btn.msg-large {
+  background: #0084FF !important; 
+  font-size: 0.95rem;
+}
+
+/* ছোট বাটনগুলো (WhatsApp & FB) */
+.secondary-contacts {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+.btn.wa-small { 
+  background: #25D366 !important; 
+}
+.btn.fb-small { 
+  background: #1877F2 !important; 
+}
+
+/* আইকনের সাইজ নিশ্চিত করা */
+.btn i {
+  font-size: 1.1rem;
+  color: inherit;
+}
+
+/* =========================================
+   TOP-TIER PREMIUM ANIMATIONS
+========================================= */
+
+/* --- ১. নেভবারের স্মুথ এন্ট্রি (মখমলের মতো নামবে) --- */
+@keyframes navSlideDown {
+  0% { transform: translateY(-100%); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.navbar {
+  animation: navSlideDown 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* --- ২. লোগোতে থ্রিডি টিল্ট এবং রয়্যাল শাইন --- */
+@keyframes logoGlow {
+  0% { box-shadow: 0 0 10px rgba(163, 140, 117, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(163, 140, 117, 0.6); }
+  100% { box-shadow: 0 0 10px rgba(163, 140, 117, 0.3); }
+}
+
+@keyframes shineSweep {
+  0% { left: -100%; }
+  20% { left: 100%; }
+  100% { left: 100%; }
+}
+
+.logo-img {
+  border-radius: 50%;
+  position: relative;
+  z-index: 1;
+  animation: logoGlow 4s ease-in-out infinite;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* লোগোতে আলোর ঝলক */
+.logo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 5px;
+  border-radius: 12px;
+}
+
+.logo::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0) 100%);
+  transform: skewX(-25deg);
+  animation: shineSweep 5s infinite;
+}
+
+/* মাউস নিলে লোগো থ্রিডি টিল্ট (ডেস্কটপ) */
+@media (hover: hover) {
+  .logo:hover .logo-img {
+    transform: scale(1.1) rotate(8deg) translateY(-3px);
+    box-shadow: 0 10px 20px rgba(163, 140, 117, 0.4);
+  }
+}
+
+/* --- ৩. হিরো সেকশনে মাউস-ট্র্যাকিং গ্লো (Aurora Effect) --- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: #FAF9F6; /* বেস কালার */
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  /* মাউসের পজিশন অনুযায়ী গ্লো মুভ করবে */
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
+    rgba(163, 140, 117, 0.15), 
+    transparent 40%
+  );
+  z-index: 0;
+  pointer-events: none;
+  transition: background 0.1s ease;
+}
+
+/* মোবাইলের জন্য গ্লো একটু বড় হবে */
+@media (max-width: 767px) {
+  .hero::before {
+    background: radial-gradient(
+      400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
+      rgba(163, 140, 117, 0.2), 
+      transparent 50%
+    );
+  }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1; /* গ্লোর ওপরে থাকবে */
+}
+
+/* --- ৪. "GenZ Gallery" লেখায় প্রিমিয়াম গোল্ডেন শাইন --- */
+@keyframes textGradientMove {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.logo-text i {
+  background: linear-gradient(90deg, #A38C75, #E5D3C1, #A38C75);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textGradientMove 3s linear infinite;
+  font-weight: 800;
+}
