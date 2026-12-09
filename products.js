@@ -21,21 +21,11 @@ const products = [
     sizes: ["Standard"],
     status: "In Stock",
     images: [
-      "images/9.jpg"
-    ]
-  },
-   {
-    id: 3,
-    name: "Urban Tote Bag",
-    price: 1200,
-    category: "watches",
-    desc: "Spacious and stylish canvas tote bag for everyday use.",
-    sizes: ["Standard"],
-    status: "In Stock",
-    images: [
+      "images/9.jpg",
       "images/10.jpg"
     ]
   },
+
    {
     id: 4,
     name: "Urban Tote Bag",
@@ -45,33 +35,12 @@ const products = [
     sizes: ["Standard"],
     status: "In Stock",
     images: [
-      "images/11.jpg"
-    ]
-  },
-   {
-    id: 5,
-    name: "Urban Tote Bag",
-    price: 1200,
-    category: "watches",
-    desc: "Spacious and stylish canvas tote bag for everyday use.",
-    sizes: ["Standard"],
-    status: "In Stock",
-    images: [
-      "images/12.jpg"
-    ]
-  },
-   {
-    id: 6,
-    name: "Urban Tote Bag",
-    price: 1200,
-    category: "watches",
-    desc: "Spacious and stylish canvas tote bag for everyday use.",
-    sizes: ["Standard"],
-    status: "In Stock",
-    images: [
+      "images/11.jpg",
+      "images/12.jpg",
       "images/14.jpg"
     ]
   },
+
    {
     id: 7,
     name: "Urban Tote Bag",
@@ -81,66 +50,11 @@ const products = [
     sizes: ["Standard"],
     status: "In Stock",
     images: [
-      "images/20.jpg"
-    ]
-  },
-   {
-    id: 8,
-    name: "Urban Tote Bag",
-    price: 1200,
-    category: "watches",
-    desc: "Spacious and stylish canvas tote bag for everyday use.",
-    sizes: ["Standard"],
-    status: "In Stock",
-    images: [
-      "images/21.jpg"
-    ]
-  },
-   {
-    id: 9,
-    name: "Urban Tote Bag",
-    price: 1200,
-    category: "watches",
-    desc: "Spacious and stylish canvas tote bag for everyday use.",
-    sizes: ["Standard"],
-    status: "In Stock",
-    images: [
-      "images/22.jpg"
-    ]
-  },
-   {
-    id: 10,
-    name: "Urban Tote Bag",
-    price: 1200,
-    category: "watches",
-    desc: "Spacious and stylish canvas tote bag for everyday use.",
-    sizes: ["Standard"],
-    status: "In Stock",
-    images: [
-      "images/23.jpg"
-    ]
-  },
-   {
-    id: 11,
-    name: "Urban Tote Bag",
-    price: 1200,
-    category: "watches",
-    desc: "Spacious and stylish canvas tote bag for everyday use.",
-    sizes: ["Standard"],
-    status: "In Stock",
-    images: [
-      "images/24.jpg"
-    ]
-  },
-   {
-    id: 12,
-    name: "Urban Tote Bag",
-    price: 1200,
-    category: "watches",
-    desc: "Spacious and stylish canvas tote bag for everyday use.",
-    sizes: ["Standard"],
-    status: "In Stock",
-    images: [
+      "images/20.jpg",
+      "images/21.jpg",
+      "images/22.jpg",
+      "images/23.jpg",
+      "images/24.jpg",
       "images/26.jpg"
     ]
   },
@@ -165,45 +79,12 @@ const products = [
     sizes: ["Standard"],
     status: "In Stock",
     images: [
-      "images/48.jpg"
-    ]
-  },
-   {
-    id: 15,
-    name: "Urban Tote Bag",
-    price: 1200,
-    category: "watches",
-    desc: "Spacious and stylish canvas tote bag for everyday use.",
-    sizes: ["Standard"],
-    status: "In Stock",
-    images: [
-      "images/49.jpg"
-    ]
-  },
-   {
-    id: 16,
-    name: "Urban Tote Bag",
-    price: 1200,
-    category: "watches",
-    desc: "Spacious and stylish canvas tote bag for everyday use.",
-    sizes: ["Standard"],
-    status: "In Stock",
-    images: [
+      "images/48.jpg",
+      "images/49.jpg",
       "images/51.jpg"
     ]
   },
-   {
-    id: 17,
-    name: "Urban Tote Bag",
-    price: 1200,
-    category: "watches",
-    desc: "Spacious and stylish canvas tote bag for everyday use.",
-    sizes: ["Standard"],
-    status: "In Stock",
-    images: [
-      "images/52.jpg"
-    ]
-  },
+ 
    {
     id: 18,
     name: "Urban Tote Bag",
@@ -213,33 +94,12 @@ const products = [
     sizes: ["Standard"],
     status: "In Stock",
     images: [
-      "images/55.jpg"
-    ]
-  },
-   {
-    id: 19,
-    name: "Urban Tote Bag",
-    price: 1200,
-    category: "watches",
-    desc: "Spacious and stylish canvas tote bag for everyday use.",
-    sizes: ["Standard"],
-    status: "In Stock",
-    images: [
-      "images/56.jpg"
-    ]
-  },
-   {
-    id: 20,
-    name: "Urban Tote Bag",
-    price: 1200,
-    category: "watches",
-    desc: "Spacious and stylish canvas tote bag for everyday use.",
-    sizes: ["Standard"],
-    status: "In Stock",
-    images: [
+      "images/55.jpg",
+      "images/56.jpg",
       "images/57.jpg"
     ]
   },
+
    {
     id: 21,
     name: "Urban Tote Bag",
@@ -249,21 +109,11 @@ const products = [
     sizes: ["Standard"],
     status: "In Stock",
     images: [
-      "images/58.jpg"
-    ]
-  },
-   {
-    id: 22,
-    name: "Urban Tote Bag",
-    price: 1200,
-    category: "watches",
-    desc: "Spacious and stylish canvas tote bag for everyday use.",
-    sizes: ["Standard"],
-    status: "In Stock",
-    images: [
+      "images/58.jpg",
       "images/59.jpg"
     ]
   },
+ 
    {
     id: 23,
     name: "Urban Tote Bag",
@@ -285,7 +135,9 @@ const products = [
     sizes: ["Standard"],
     status: "In Stock",
     images: [
-      "images/66.jpg"
+      "images/66.jpg",
+      "images/85.jpg"
+
     ]
   },
    {
@@ -297,21 +149,13 @@ const products = [
     sizes: ["Standard"],
     status: "In Stock",
     images: [
-      "images/68.jpg"
+      "images/68.jpg",
+      "images/69.jpg",
+      "images/82.jpg",
+      "images/83.jpg"
     ]
   },
-   {
-    id: 26,
-    name: "Urban Tote Bag",
-    price: 1200,
-    category: "watches",
-    desc: "Spacious and stylish canvas tote bag for everyday use.",
-    sizes: ["Standard"],
-    status: "In Stock",
-    images: [
-      "images/69.jpg"
-    ]
-  },
+  
    {
     id: 27,
     name: "Urban Tote Bag",
@@ -333,33 +177,12 @@ const products = [
     sizes: ["Standard"],
     status: "In Stock",
     images: [
-      "images/71.jpg"
-    ]
-  },
-   {
-    id: 29,
-    name: "Urban Tote Bag",
-    price: 1200,
-    category: "watches",
-    desc: "Spacious and stylish canvas tote bag for everyday use.",
-    sizes: ["Standard"],
-    status: "In Stock",
-    images: [
-      "images/72.jpg"
-    ]
-  },
-   {
-    id: 30,
-    name: "Urban Tote Bag",
-    price: 1200,
-    category: "watches",
-    desc: "Spacious and stylish canvas tote bag for everyday use.",
-    sizes: ["Standard"],
-    status: "In Stock",
-    images: [
+      "images/71.jpg",
+      "images/72.jpg",
       "images/73.jpg"
     ]
   },
+
    {
     id: 31,
     name: "Urban Tote Bag",
@@ -369,7 +192,8 @@ const products = [
     sizes: ["Standard"],
     status: "In Stock",
     images: [
-      "images/76.jpg"
+      "images/76.jpg",
+      "images/78.jpg"
     ]
   },
    {
@@ -384,18 +208,7 @@ const products = [
       "images/77.jpg"
     ]
   },
-   {
-    id: 33,
-    name: "Urban Tote Bag",
-    price: 1200,
-    category: "watches",
-    desc: "Spacious and stylish canvas tote bag for everyday use.",
-    sizes: ["Standard"],
-    status: "In Stock",
-    images: [
-      "images/78.jpg"
-    ]
-  },
+  
    {
     id: 34,
     name: "Urban Tote Bag",
@@ -432,30 +245,7 @@ const products = [
       "images/81.jpg"
     ]
   },
-   {
-    id: 37,
-    name: "Urban Tote Bag",
-    price: 1200,
-    category: "watches",
-    desc: "Spacious and stylish canvas tote bag for everyday use.",
-    sizes: ["Standard"],
-    status: "In Stock",
-    images: [
-      "images/82.jpg"
-    ]
-  },
-   {
-    id: 38,
-    name: "Urban Tote Bag",
-    price: 1200,
-    category: "watches",
-    desc: "Spacious and stylish canvas tote bag for everyday use.",
-    sizes: ["Standard"],
-    status: "In Stock",
-    images: [
-      "images/83.jpg"
-    ]
-  },
+  
    {
     id: 39,
     name: "Urban Tote Bag",
@@ -468,18 +258,7 @@ const products = [
       "images/84.jpg"
     ]
   },
-   {
-    id: 40,
-    name: "Urban Tote Bag",
-    price: 1200,
-    category: "watches",
-    desc: "Spacious and stylish canvas tote bag for everyday use.",
-    sizes: ["Standard"],
-    status: "In Stock",
-    images: [
-      "images/85.jpg"
-    ]
-  },
+
 
   {
     id: 41,
@@ -490,21 +269,11 @@ const products = [
     sizes: ["Standard"],
     status: "In Stock",
     images: [
-      "images/1.jpg"
-    ]
-  },
-   {
-    id: 42,
-    name: "Urban Tote Bag",
-    price: 1200,
-    category: "headphones",
-    desc: "Spacious and stylish canvas tote bag for everyday use.",
-    sizes: ["Standard"],
-    status: "In Stock",
-    images: [
+      "images/1.jpg",
       "images/5.jpg"
     ]
   },
+ 
    {
     id: 43,
     name: "Urban Tote Bag",
@@ -552,21 +321,11 @@ const products = [
     sizes: ["Standard"],
     status: "In Stock",
     images: [
-      "images/13.jpg"
-    ]
-  },
-    {
-    id: 47,
-    name: "Urban Tote Bag",
-    price: 1200,
-    category: "earbuds",
-    desc: "Spacious and stylish canvas tote bag for everyday use.",
-    sizes: ["Standard"],
-    status: "In Stock",
-    images: [
+      "images/13.jpg",
       "images/16.jpg"
     ]
   },
+
     {
     id: 48,
     name: "Urban Tote Bag",
@@ -576,33 +335,13 @@ const products = [
     sizes: ["Standard"],
     status: "In Stock",
     images: [
-      "images/42.jpg"
-    ]
-  },
-    {
-    id: 49,
-    name: "Urban Tote Bag",
-    price: 1200,
-    category: "earbuds",
-    desc: "Spacious and stylish canvas tote bag for everyday use.",
-    sizes: ["Standard"],
-    status: "In Stock",
-    images: [
+      "images/45.jpg",
+      "images/42.jpg",
       "images/43.jpg"
+
     ]
   },
-    {
-    id: 50,
-    name: "Urban Tote Bag",
-    price: 1200,
-    category: "earbuds",
-    desc: "Spacious and stylish canvas tote bag for everyday use.",
-    sizes: ["Standard"],
-    status: "In Stock",
-    images: [
-      "images/45.jpg"
-    ]
-  },
+ 
     {
     id: 51,
     name: "Urban Tote Bag",
@@ -612,21 +351,11 @@ const products = [
     sizes: ["Standard"],
     status: "In Stock",
     images: [
-      "images/62.jpg"
-    ]
-  },
-    {
-    id: 52,
-    name: "Urban Tote Bag",
-    price: 1200,
-    category: "earbuds",
-    desc: "Spacious and stylish canvas tote bag for everyday use.",
-    sizes: ["Standard"],
-    status: "In Stock",
-    images: [
+      "images/62.jpg",
       "images/63.jpg"
     ]
   },
+  
   {
     id: 53,
     name: "Urban Tote Bag",
@@ -636,57 +365,15 @@ const products = [
     sizes: ["Standard"],
     status: "In Stock",
     images: [
-      "images/15.jpg"
-    ]
-  },
-  {
-    id: 54,
-    name: "Urban Tote Bag",
-    price: 1200,
-    category: "aesthetic",
-    desc: "Spacious and stylish canvas tote bag for everyday use.",
-    sizes: ["Standard"],
-    status: "In Stock",
-    images: [
-      "images/32.jpg"
-    ]
-  },
-  {
-    id: 55,
-    name: "Urban Tote Bag",
-    price: 1200,
-    category: "aesthetic",
-    desc: "Spacious and stylish canvas tote bag for everyday use.",
-    sizes: ["Standard"],
-    status: "In Stock",
-    images: [
-      "images/34.jpg"
-    ]
-  },
-  {
-    id: 56,
-    name: "Urban Tote Bag",
-    price: 1200,
-    category: "aesthetic",
-    desc: "Spacious and stylish canvas tote bag for everyday use.",
-    sizes: ["Standard"],
-    status: "In Stock",
-    images: [
-      "images/35.jpg"
-    ]
-  },
-  {
-    id: 57,
-    name: "Urban Tote Bag",
-    price: 1200,
-    category: "aesthetic",
-    desc: "Spacious and stylish canvas tote bag for everyday use.",
-    sizes: ["Standard"],
-    status: "In Stock",
-    images: [
+      "images/15.jpg",
+      "images/32.jpg",
+      "images/34.jpg",
+      "images/35.jpg",
       "images/37.jpg"
+
     ]
   },
+  
   {
     id: 58,
     name: "Urban Tote Bag",
@@ -696,7 +383,8 @@ const products = [
     sizes: ["Standard"],
     status: "In Stock",
     images: [
-      "images/50.jpg"
+      "images/50.jpg",
+      "images/54.jpg"
     ]
   },
   {
@@ -708,21 +396,12 @@ const products = [
     sizes: ["Standard"],
     status: "In Stock",
     images: [
-      "images/53.jpg"
+      "images/53.jpg",
+      "images/89.jpg",
+      "images/90.jpg"
     ]
   },
-  {
-    id: 60,
-    name: "Urban Tote Bag",
-    price: 1200,
-    category: "aesthetic",
-    desc: "Spacious and stylish canvas tote bag for everyday use.",
-    sizes: ["Standard"],
-    status: "In Stock",
-    images: [
-      "images/54.jpg"
-    ]
-  },
+ 
   {
     id: 61,
     name: "Urban Tote Bag",
@@ -732,7 +411,8 @@ const products = [
     sizes: ["Standard"],
     status: "In Stock",
     images: [
-      "images/67.jpg"
+      "images/67.jpg",
+      "images/64.jpg"
     ]
   },
   {
@@ -744,21 +424,11 @@ const products = [
     sizes: ["Standard"],
     status: "In Stock",
     images: [
-      "images/74.jpg"
-    ]
-  },
-  {
-    id: 63,
-    name: "Urban Tote Bag",
-    price: 1200,
-    category: "aesthetic",
-    desc: "Spacious and stylish canvas tote bag for everyday use.",
-    sizes: ["Standard"],
-    status: "In Stock",
-    images: [
+      "images/74.jpg",
       "images/75.jpg"
     ]
   },
+
   {
     id: 64,
     name: "Urban Tote Bag",
@@ -768,10 +438,10 @@ const products = [
     sizes: ["Standard"],
     status: "In Stock",
     images: [
-      "images/87.jpg"
+      "images/4.jpg"
     ]
   },
-  {
+   {
     id: 65,
     name: "Urban Tote Bag",
     price: 1200,
@@ -780,19 +450,7 @@ const products = [
     sizes: ["Standard"],
     status: "In Stock",
     images: [
-      "images/89.jpg"
-    ]
-  },
-  {
-    id: 66,
-    name: "Urban Tote Bag",
-    price: 1200,
-    category: "aesthetic",
-    desc: "Spacious and stylish canvas tote bag for everyday use.",
-    sizes: ["Standard"],
-    status: "In Stock",
-    images: [
-      "images/90.jpg"
+      "images/87.jpg"
     ]
   },
   {
@@ -865,19 +523,7 @@ const products = [
       "images/19.jpg",
     ]
   },
-   {
-    id: 72,
-    name: "Wireless Earbuds Pro",
-    price: 3500,
-    category: "gadgets",
-    desc: "High-quality sound with noise cancellation. Long battery life.",
-    sizes: ["White", "Black"],
-    status: "Limited Stock",
-    images: [
-      "images/91.jpg"
-    ]
-  },
-
+   
   {
     id: 73,
     name: "Wireless Earbuds Pro",
@@ -887,6 +533,7 @@ const products = [
     sizes: ["White", "Black"],
     status: "Limited Stock",
     images: [
+      "images/91.jpg",
       "images/92.jpg"
     ]
   }

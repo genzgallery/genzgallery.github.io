@@ -7,13 +7,17 @@
   <meta name="description" content="Shop premium watches, bags, and lifestyle products at GenZ Gallery. Best prices in Bangladesh.">
   <link rel="stylesheet" href="style.css" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
   <!-- Navigation -->
   <nav class="navbar">
     <div class="nav-container">
-      <h1 class="logo">GenZ Gallery</h1>
+            <a href="#" class="logo">
+        <img src="images/logo.jpg" alt="GenZ Gallery Logo" class="logo-img">
+        <span>GenZ <i>Gallery</i></span>
+      </a>
       <div class="nav-links">
         <a href="#products">Shop</a>
         <a href="#categories">Categories</a>
@@ -25,13 +29,14 @@
   <!-- Hero Section -->
   <header class="hero">
     <div class="hero-content">
-      <h2>Elevate Your Lifestyle</h2>
-      <p>Discover our exclusive collection of premium watches, accessories, and gadgets.</p>
-      <a href="#products" class="hero-btn">Shop Now</a>
+      <div class="badge">✨ New Collection 2027</div>
+      <h2>Elevate Your <span>Lifestyle</span></h2>
+      <p>Discover premium watches, aesthetic accessories, and lifestyle gadgets. Curated just for you.</p>
+      <a href="#products" class="hero-btn">Explore Collection</a>
     </div>
   </header>
 
-   <!-- Categories Section -->
+  <!-- Categories Section -->
   <section id="categories" class="categories-section">
     <h2 class="section-title">Shop by Category</h2>
     <div class="category-grid">
@@ -45,14 +50,11 @@
   </section>
 
   <!-- Product Section -->
- <select id="category">
-  <option value="all">All Categories</option>
-  <option value="watches">Watches</option>
-  <option value="bags">Earbuds</option>
-  <option value="gadgets">Gadgets</option>
-   <option value="gadgets">Aesthetic</option>
-  <option value="shoes">Headphones</option> <!-- নতুন যোগ হলো -->
-</select>
+  <section id="products" class="products-section">
+    <div class="toolbar">
+      <h2 class="section-title">Our Collection</h2>
+      <div class="filter-controls">
+        <input id="search" type="text" placeholder="🔍 Search products..." />
         <select id="sort">
           <option value="default">Sort by: Default</option>
           <option value="price_asc">Price: Low to High</option>
@@ -75,11 +77,19 @@
         <div class="thumbnail-container" id="thumbnailContainer"></div>
       </div>
 
-      <div class="action-buttons">
+            <div class="action-buttons">
         <button id="detailsBtn" class="btn black-btn">Product Details</button>
-        <a id="orderWaBtn" class="btn wa" target="_blank">💬 Order on WhatsApp</a>
-        <a id="orderFbBtn" class="btn fb" target="_blank">📘 Message on Facebook Page</a>
-        <a id="orderMsgBtn" class="btn msg" target="_blank">💌 Message on Messenger</a>
+        
+        <!-- FontAwesome আইকন যুক্ত বাটন -->
+        <a id="orderWaBtn" class="btn wa" target="_blank">
+          <i class="fab fa-whatsapp"></i> WhatsApp
+        </a>
+        <a id="orderFbBtn" class="btn fb" target="_blank">
+          <i class="fab fa-facebook"></i> Facebook
+        </a>
+        <a id="orderMsgBtn" class="btn msg" target="_blank">
+          <i class="fab fa-facebook-messenger"></i> Messenger
+        </a>
       </div>
     </div>
   </div>
@@ -121,5 +131,14 @@
 
   <script src="products.js"></script>
   <script src="script.js"></script>
+    <!-- Mobile Sticky Bottom Bar -->
+  <div class="mobile-sticky-bar">
+    <a href="https://wa.me/8801410678070" target="_blank" class="sticky-btn wa">
+      <span>💬</span> WhatsApp
+    </a>
+    <a href="#products" class="sticky-btn shop">
+      <span>🛍️</span> Shop Now
+    </a>
+  </div>
 </body>
 </html>
