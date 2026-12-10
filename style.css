@@ -1,24 +1,25 @@
 /* =========================================
-   GENZ GALLERY - POLISHED PREMIUM UI
+   GENZ GALLERY - LUXURY EDITORIAL REDESIGN
 ========================================= */
 
+/* ১. কালার প্যালেট (ক্রিম, ব্ল্যাক এবং শ্যাম্পেইন গোল্ড) */
 :root {
-  /* Color Palette */
-  --bg-base: #FAF9F6;          /* সফট ক্রিম */
+  --bg-base: #FAF9F6;          /* সফট লাক্সারি ক্রিম */
   --primary: #111111;          /* ডিপ ব্ল্যাক */
-  --accent: #A38C75;           /* গোল্ডেন-ব্রাউন */
-  --accent-green: #2E7D32;     /* সফট সবুজ */
-  --text-muted: #666666;
+  --accent: #C6A76A;           /* শ্যাম্পেইন গোল্ড */
+  --text-muted: #7A7A7A;
   --card-bg: #FFFFFF;
-  --border-color: rgba(0, 0, 0, 0.06);
-  
-  /* Shadows */
-  --shadow-sm: 0 4px 12px rgba(0,0,0,0.03);
-  --shadow-md: 0 10px 25px rgba(0,0,0,0.06);
-  --shadow-lg: 0 20px 40px rgba(163, 140, 117, 0.15);
+  --border-color: rgba(0, 0, 0, 0.08);
+  --shadow-subtle: 0 8px 24px rgba(0, 0, 0, 0.04);
+  --shadow-hover: 0 16px 40px rgba(198, 167, 106, 0.15);
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+  -webkit-tap-highlight-color: transparent; 
+}
 
 body { 
   font-family: 'Inter', -apple-system, sans-serif; 
@@ -26,29 +27,30 @@ body {
   color: var(--primary); 
   line-height: 1.6; 
   overflow-x: hidden; 
+  padding-bottom: 70px; /* মোবাইল স্টিকি বারের জন্য */
   -webkit-font-smoothing: antialiased;
 }
 
 a { text-decoration: none; color: inherit; }
 
 /* =========================================
-   ANIMATIONS
+   ২. সিনেম্যাটিক অ্যানিমেশন সিস্টেম
 ========================================= */
 @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes pulseGlow { 0% { box-shadow: 0 0 0 0 rgba(163, 140, 117, 0.4); } 70% { box-shadow: 0 0 0 10px rgba(163, 140, 117, 0); } 100% { box-shadow: 0 0 0 0 rgba(163, 140, 117, 0); } }
+@keyframes cinematicReveal { 0% { opacity: 0; transform: translateY(40px) scale(0.98); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes goldShine { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
 @keyframes modalPop { 0% { opacity: 0; transform: scale(0.95) translateY(20px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
 
 /* =========================================
-   NAVBAR
+   ৩. নেভবার এবং লোগো (গোল্ডেন শাইন)
 ========================================= */
 .navbar { 
-  background: rgba(250, 249, 246, 0.9); 
-  backdrop-filter: blur(15px); 
+  background: rgba(250, 249, 246, 0.95); 
+  backdrop-filter: blur(15px);
   position: sticky; 
   top: 0; z-index: 100; 
   border-bottom: 1px solid var(--border-color); 
-  animation: fadeInDown 0.6s ease-out;
+  animation: fadeInDown 0.8s ease-out;
 }
 .nav-container { 
   max-width: 1200px; margin: 0 auto; padding: 15px 20px; 
@@ -58,148 +60,165 @@ a { text-decoration: none; color: inherit; }
   display: flex; align-items: center; gap: 12px;
   font-size: 1.4rem; font-weight: 800; color: var(--primary); 
 }
-.logo-img { width: 45px; height: 45px; object-fit: cover; border-radius: 50%; }
-.logo-text i { color: var(--accent); font-family: Georgia, serif; font-weight: 400; }
+.logo-img { 
+  width: 40px; height: 40px; object-fit: contain; border-radius: 50%; 
+  border: 1.5px solid var(--accent); 
+}
+.logo-text i { 
+  background: linear-gradient(90deg, #C6A76A 0%, #F5E6C8 50%, #C6A76A 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: goldShine 4s linear infinite;
+  font-family: Georgia, serif; font-weight: 400; font-style: italic;
+}
 .nav-links a { 
-  margin-left: 24px; font-weight: 600; color: var(--text-muted); font-size: 0.95rem; 
+  margin-left: 24px; font-weight: 600; color: var(--text-muted); font-size: 0.9rem; 
   transition: color 0.3s ease;
 }
-.nav-links a:hover { color: var(--primary); }
+.nav-links a:hover { color: var(--accent); }
 
 /* =========================================
-   HERO SECTION
+   ৪. হিরো সেকশন (সিনেম্যাটিক রিভিল)
 ========================================= */
 .hero { 
-  padding: 80px 20px 60px; 
+  padding: 100px 20px 80px; 
   text-align: center; 
-  position: relative;
-  background-image: radial-gradient(circle at 50% 50%, rgba(163, 140, 117, 0.08) 0%, transparent 50%);
+  background: radial-gradient(circle at 50% 0%, rgba(198, 167, 106, 0.08) 0%, transparent 60%);
 }
 .hero-content { max-width: 700px; margin: 0 auto; }
 .hero-content .badge {
-  display: inline-block; background: rgba(163, 140, 117, 0.1); color: var(--accent);
-  padding: 8px 20px; border-radius: 50px; font-size: 0.85rem; font-weight: 700;
-  letter-spacing: 1px; margin-bottom: 24px; animation: pulseGlow 2.5s infinite;
+  display: inline-block; background: transparent; color: var(--accent);
+  padding: 8px 24px; border-radius: 50px; font-size: 0.8rem; font-weight: 700;
+  letter-spacing: 2px; margin-bottom: 24px; border: 1px solid var(--accent);
+  animation: cinematicReveal 0.8s ease-out 0.1s forwards; opacity: 0;
 }
 .hero-content h2 { 
-  font-size: 3rem; font-weight: 800; margin-bottom: 16px; color: var(--primary); 
-  letter-spacing: -1.5px; line-height: 1.1; animation: fadeInUp 0.8s ease-out 0.1s both;
+  font-size: 3.5rem; font-weight: 800; margin-bottom: 20px; color: var(--primary); 
+  letter-spacing: -1.5px; line-height: 1.1;
+  animation: cinematicReveal 0.8s ease-out 0.2s forwards; opacity: 0;
 }
 .hero-content h2 span { color: var(--accent); font-family: Georgia, serif; font-style: italic; font-weight: 400; }
 .hero-content p { 
-  font-size: 1.1rem; color: var(--text-muted); margin-bottom: 32px; 
-  animation: fadeInUp 0.8s ease-out 0.2s both;
+  font-size: 1.1rem; color: var(--text-muted); margin-bottom: 40px; 
+  animation: cinematicReveal 0.8s ease-out 0.3s forwards; opacity: 0;
 }
 .hero-btn { 
-  display: inline-block; background: var(--primary); color: #fff; padding: 16px 40px; 
+  display: inline-block; background: var(--primary); color: #fff; padding: 16px 45px; 
   border-radius: 50px; font-weight: 600; font-size: 1rem; 
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
-  box-shadow: var(--shadow-md);
-  animation: fadeInUp 0.8s ease-out 0.3s both;
+  transition: all 0.3s ease; 
+  animation: cinematicReveal 0.8s ease-out 0.4s forwards; opacity: 0;
 }
-.hero-btn:hover { 
-  background: var(--accent-green); transform: translateY(-4px); 
-  box-shadow: 0 15px 30px rgba(46, 125, 50, 0.2); 
+.hero-btn:hover { background: var(--accent); transform: translateY(-3px); }
+
+/* =========================================
+   ৫. ক্যাটাগরি বাটন
+========================================= */
+.categories-section { max-width: 1200px; margin: 20px auto 40px; padding: 0 20px; text-align: center; }
+.section-title { font-size: 1.4rem; font-weight: 800; margin-bottom: 24px; color: var(--primary); letter-spacing: -0.5px; }
+.category-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.category-card { 
+  display: inline-block; background: transparent; padding: 10px 24px; 
+  border-radius: 50px; font-weight: 600; font-size: 0.9rem; cursor: pointer; 
+  border: 1px solid var(--border-color); color: var(--text-muted); 
+  transition: all 0.3s ease;
+}
+.category-card:hover { 
+  border-color: var(--accent); color: var(--primary); background: rgba(198, 167, 106, 0.05);
 }
 
 /* =========================================
-   CATEGORIES & TOOLBAR
+   ৬. প্রোডাক্ট গ্রিড এবং কার্ড (স্থির এবং প্রিমিয়াম)
 ========================================= */
-.categories-section { max-width: 1200px; margin: 20px auto 40px; padding: 0 20px; }
-.section-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 24px; color: var(--primary); letter-spacing: -0.5px; }
-.category-grid { display: flex; flex-wrap: wrap; gap: 12px; }
-.category-card { 
-  display: inline-block; background: var(--card-bg); padding: 12px 24px; text-align: center; 
-  border-radius: 50px; font-weight: 600; font-size: 0.95rem; cursor: pointer; 
-  border: 1px solid var(--border-color); transition: all 0.3s ease; color: var(--text-muted); 
-  box-shadow: var(--shadow-sm);
-}
-.category-card:hover { 
-  border-color: var(--accent); color: #fff; background: var(--accent); 
-  transform: translateY(-3px); box-shadow: var(--shadow-lg); 
-}
-
 .products-section { max-width: 1200px; margin: 0 auto 60px; padding: 0 20px; }
 .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 30px; gap: 20px; }
 .filter-controls { display: flex; gap: 12px; flex-wrap: wrap; width: 100%; max-width: 500px; }
 .filter-controls input, .filter-controls select { 
-  flex: 1; min-width: 160px; padding: 14px 20px; border: 1px solid var(--border-color); 
-  border-radius: 14px; font-family: inherit; font-size: 0.95rem; outline: none; 
-  background: var(--card-bg); box-shadow: var(--shadow-sm); 
-  transition: all 0.3s ease; color: var(--primary);
-}
-.filter-controls input:focus, .filter-controls select:focus { 
-  border-color: var(--accent); box-shadow: 0 0 0 4px rgba(163, 140, 117, 0.1); 
+  flex: 1; min-width: 150px; padding: 14px 20px; border: 1px solid var(--border-color); 
+  border-radius: 10px; font-family: inherit; font-size: 0.9rem; outline: none; 
+  background: var(--card-bg); color: var(--primary);
 }
 
-/* =========================================
-   PRODUCT GRID & CARDS
-========================================= */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 30px; }
 
+/* কার্ড ডিজাইন (কোনো ফ্লোটিং নেই, সম্পূর্ণ স্থির) */
 .card { 
-  background: var(--card-bg); border-radius: 24px; overflow: hidden; 
+  background: var(--card-bg); border-radius: 16px; overflow: hidden; 
   border: 1px solid var(--border-color); display: flex; flex-direction: column; 
-  box-shadow: var(--shadow-md);
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: var(--shadow-subtle);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  animation: cinematicReveal 0.6s ease-out both;
 }
 .card:hover { 
-  transform: translateY(-8px); 
-  box-shadow: var(--shadow-lg); 
-  border-color: rgba(163, 140, 117, 0.3);
+  transform: translateY(-5px); 
+  box-shadow: var(--shadow-hover); 
+  border-color: rgba(198, 167, 106, 0.4);
 }
-.card img { width: 100%; height: 280px; object-fit: cover; background: #F5F5F5; transition: transform 0.6s ease; }
+
+/* প্রোডাক্ট ছবি (সর্বোচ্চ ভিজিবিলিটি) */
+.card img { 
+  width: 100%; 
+  height: 280px; 
+  object-fit: contain !important; /* ছবি কাটবে না */
+  background: #F5F3EF; /* ছবির পেছনে হালকা নিউট্রাল কালার */
+  padding: 20px;
+  transition: transform 0.4s ease;
+}
 .card:hover img { transform: scale(1.05); }
 
-.card-body { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; background: #fff; }
-.card-body h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; color: var(--primary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.card-body .price { font-size: 1.3rem; font-weight: 800; color: var(--accent-green); margin-bottom: 18px; }
+.card-body { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
+.card-body h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; color: var(--primary); }
+.card-body .price { font-size: 1.2rem; font-weight: 800; color: var(--accent); margin-bottom: 18px; }
 
 .view-details-btn { 
-  display: block; width: 100%; padding: 14px; margin-top: auto; 
+  display: block; width: 100%; padding: 12px; margin-top: auto; 
   background-color: transparent; color: var(--primary); border: 1.5px solid var(--border-color); 
-  border-radius: 12px; font-size: 0.95rem; font-weight: 700; 
-  cursor: pointer; font-family: inherit; transition: all 0.3s ease;
+  border-radius: 8px; font-size: 0.9rem; font-weight: 700; 
+  cursor: pointer; transition: all 0.3s ease;
 }
-.card:hover .view-details-btn { background-color: var(--primary); color: #fff; border-color: var(--primary); }
+.card:hover .view-details-btn { 
+  background-color: var(--primary); color: #fff; border-color: var(--primary); 
+}
 
 /* =========================================
-   MODALS (Compact & Premium Redesign)
+   PERFECT MODAL FIX (No White Space, Fits Screen)
 ========================================= */
 
+/* ১. মডালের ব্যাকগ্রাউন্ড */
 .modal { 
   display: none; 
   position: fixed; 
   top: 0; left: 0; 
   width: 100%; height: 100%; 
-  background: rgba(0,0,0,0.6); 
+  background: rgba(0,0,0,0.85); 
   z-index: 1000; 
   align-items: center; 
   justify-content: center; 
-  padding: 20px; 
-  backdrop-filter: blur(8px); 
+  padding: 15px; /* স্ক্রিনের চারপাশে হালকা ফাঁকা জায়গা */
 }
 .modal.show { display: flex; }
 
+/* ২. মডাল কন্টেইনার */
 .modal-content { 
   background: #fff; 
-  border-radius: 20px; 
+  border-radius: 24px; 
   width: 100%; 
-  max-width: 380px; /* আগের চেয়ে কমপ্যাক্ট */
-  max-height: 85vh; 
+  max-width: 420px; 
+  max-height: 95vh; /* স্ক্রিনের ৯৫% জায়গা নেবে */
   overflow-y: auto; 
   position: relative; 
   display: flex; 
   flex-direction: column; 
-  animation: modalPop 0.3s ease-out;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  animation: modalPop 0.3s ease-out forwards;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
 }
 
-@keyframes modalPop { 
-  0% { opacity: 0; transform: scale(0.95) translateY(20px); } 
-  100% { opacity: 1; transform: scale(1) translateY(0); } 
+@keyframes modalPop {
+  0% { opacity: 0; transform: scale(0.95) translateY(20px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
 }
 
+/* ৩. ক্লোজ বাটন */
 .close-btn { 
   position: absolute; 
   top: 12px; 
@@ -210,233 +229,165 @@ a { text-decoration: none; color: inherit; }
   z-index: 10; 
   background: rgba(255,255,255,0.9); 
   border-radius: 50%; 
-  width: 30px; 
-  height: 30px; 
-  display: flex; 
-  align-items: center; 
-  justify-content: center; 
-  box-shadow: 0 2px 8px rgba(0,0,0,0.15); 
-  backdrop-filter: blur(4px);
-  transition: background 0.2s;
+  width: 32px; height: 32px; 
+  display: flex; align-items: center; justify-content: center; 
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1); 
 }
-.close-btn:hover { background: #fff; }
 
-/* =========================================
-   UNIQUE IMAGE BORDER & GLOW ANIMATION
-========================================= */
-
+/* ৪. ছবির জায়গা (সবচেয়ে বেশি জায়গা নেবে) */
 .modal-image-container { 
   position: relative; 
   width: 100%; 
-  height: 380px; 
-  background: linear-gradient(135deg, #FAF9F6, #F0EDE6); 
+  height: 380px; /* ছবির উচ্চতা ফিক্সড করা হলো */
+  background: #F5F3EF; 
   display: flex; 
   align-items: center; 
   justify-content: center; 
   overflow: hidden; 
-  padding: 20px; /* ছবি চারপাশে ফাঁকা জায়গা */
+  flex-shrink: 0; /* ছবি ছোট হবে না */
 }
 
-/* ১. ছবির পেছনের অ্যানিমেটেড গ্লো */
-.modal-image-container::before {
-  content: '';
-  position: absolute;
-  width: 200px;
-  height: 200px;
-  background: var(--accent); /* গোল্ডেন কালার */
-  filter: blur(70px); 
-  opacity: 0.3;
-  animation: breatheGlow 4s ease-in-out infinite alternate;
-  z-index: 0;
-}
-
-@keyframes breatheGlow {
-  0% { transform: scale(1); opacity: 0.2; }
-  100% { transform: scale(1.4); opacity: 0.5; }
-}
-
-/* ২. মূল ছবি (কোনো নড়াচড়া নেই, কাটবে না) */
 #mainModalImg { 
-  position: relative;
-  z-index: 1;
   width: 100%; 
   height: 100%; 
-  object-fit: contain; /* ছবি পুরোপুরি ফিট হবে, কাটবে না */
-  cursor: default;
-  /* animation: floatImage... সরিয়ে দেওয়া হয়েছে */
+  object-fit: contain !important; /* ছবি কাটবে না */
+  padding: 10px;
 }
 
-/* ৩. ছবির চারপাশে অ্যানিমেটেড বর্ডার (Animated Border) */
-.modal-image-container::after {
-  content: '';
-  position: absolute;
-  top: 15px; left: 15px; right: 15px; bottom: 15px;
-  border-radius: 16px;
-  /* একটি সোনালী ও সবুজের গ্রেডিয়েন্ট বর্ডার */
-  background: linear-gradient(45deg, var(--accent), var(--accent-green), var(--accent));
-  background-size: 200% 200%;
-  z-index: 0;
-  animation: borderGlow 3s linear infinite;
-  opacity: 0.6;
-}
-
-/* বর্ডার ঘোরার/রঙ বদলানোর অ্যানিমেশন */
-@keyframes borderGlow {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 100% 50%; }
-}
-
+/* ৫. থাম্বনেইল (ছোট ছবি) - ছোট এবং সুন্দর করা হলো */
 .thumbnail-container { 
   position: absolute; 
-  bottom: 15px; 
+  bottom: 10px; 
   display: flex; 
-  gap: 8px; 
-  background: rgba(255, 255, 255, 0.9); 
-  padding: 6px 10px; 
+  gap: 6px; 
+  background: rgba(255, 255, 255, 0.95); 
+  padding: 5px 10px; 
   border-radius: 20px; 
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1); 
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1); 
   overflow-x: auto; 
   max-width: 90%; 
-  backdrop-filter: blur(4px); 
 }
 .thumbnail-container img { 
-  width: 40px; 
-  height: 40px; 
+  width: 35px; /* ছোট সাইজ */
+  height: 35px; 
   object-fit: cover; 
   border-radius: 6px; 
   cursor: pointer; 
   border: 2px solid transparent; 
-  transition: all 0.2s; 
+  transition: border 0.2s; 
 }
-.thumbnail-container img:hover, 
 .thumbnail-container img.active { 
-  border-color: var(--accent); 
-  transform: scale(1.05); 
+  border-color: var(--primary); 
 }
 
-/* =========================================
-   MODAL ACTION BUTTONS (Messenger Primary)
-========================================= */
-
+/* ৬. বাটনগুলো (কমপ্যাক্ট) */
 .action-buttons { 
   display: flex; 
   flex-direction: column; 
-  gap: 10px; 
-  padding: 20px; 
+  gap: 8px; 
+  padding: 15px; 
+  background: #fff;
+  flex-shrink: 0;
 }
 
 .btn { 
   display: flex; 
   align-items: center; 
   justify-content: center; 
-  gap: 8px; 
-  text-align: center; 
-  padding: 12px; 
+  gap: 8px;
+  padding: 12px; /* বাটনের উচ্চতা কমালে সব ফিট হবে */
   border-radius: 10px; 
-  color: #fff; 
-  font-weight: 600; 
-  text-decoration: none; 
+  font-weight: 700; 
   font-size: 0.9rem; 
+  color: #fff; 
   border: none; 
   cursor: pointer; 
-  transition: all 0.3s ease; 
-  width: 100%;
 }
-.btn:hover { 
-  transform: translateY(-2px); 
-  box-shadow: 0 6px 12px rgba(0,0,0,0.1); 
-}
-.btn:active { transform: scale(0.97); }
+
+.btn:active { transform: scale(0.96); }
 
 /* Details বাটন */
 .btn.black-btn { 
-  background: #F4F4F4; 
-  color: #111; 
-}
-.btn.black-btn:hover { background: #E8E8E8; }
-
-/* বড় Messenger বাটন */
-.btn.msg-large {
-  background: #0084FF; /* Messenger নীল */
-  font-size: 0.95rem;
-  font-weight: 700;
+  background: #111; 
+  color: #fff; 
 }
 
-/* ছোট কন্টাক্ট বাটন (পাশাপাশি) */
-.secondary-contacts {
-  display: flex;
-  gap: 10px;
-  width: 100%;
-}
-.btn.wa-small, .btn.fb-small {
-  flex: 1;
-  font-size: 0.8rem;
-  padding: 10px;
+/* মেসেঞ্জার বাটন */
+.btn.msg-large { 
+  background: #0084FF; 
 }
 
-/* ছোট WhatsApp বাটন */
-.btn.wa-small { background: #25D366; }
-/* ছোট Facebook বাটন */
-.btn.fb-small { background: #1877F2; }
+/* ছোট বাটন (WhatsApp এবং Facebook) */
+.secondary-contacts { 
+  display: flex; 
+  gap: 8px; 
+  width: 100%; 
+}
+.btn.wa-small { 
+  background: #25D366; 
+  flex: 1; 
+}
+.btn.fb-small { 
+  background: #1877F2; 
+  flex: 1; 
+}
 
-.details-modal-content { padding: 30px 20px; }
-.details-info h2 { font-size: 1.4rem; margin-bottom: 6px; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; }
-#detailPrice { font-size: 1.3rem; color: var(--accent-green); font-weight: 800; margin-bottom: 15px; }
-.desc-text { color: var(--text-muted); margin-bottom: 20px; font-size: 0.95rem; line-height: 1.6; }
-.variations { background: #F9F8F6; padding: 15px; border-radius: 12px; font-size: 0.9rem; border: 1px solid var(--border-color); }
-.variations p { margin-bottom: 8px; }
+/* Details Popup Info (ভেতরের পেজ) */
+.details-modal-content { padding: 25px 20px; }
+.details-info h2 { font-size: 1.3rem; margin-bottom: 5px; font-weight: 800; }
+#detailPrice { font-size: 1.2rem; color: var(--accent); font-weight: 800; margin-bottom: 15px; }
+.desc-text { color: var(--text-muted); margin-bottom: 20px; font-size: 0.9rem; line-height: 1.6; }
+.variations { background: #F9F8F6; padding: 15px; border-radius: 10px; font-size: 0.9rem; }
+.pid-wrapper { margin-top: 15px; padding-top: 15px; border-top: 1px dashed #CCC; }
+.product-pid { display: inline-block; background: #111; color: #fff; font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 4px; }
 
-/* মোবাইলের জন্য আরও কমপ্যাক্ট */
+/* ৭. মোবাইলের জন্য স্পেশাল ফিক্স */
 @media (max-width: 767px) {
-  .modal { padding: 0; align-items: flex-end; }
+  .modal { 
+    padding: 10px; /* চারপাশে ১০ পিক্সেল ফাঁকা */
+  }
   .modal-content { 
-    max-width: 100%; 
-    border-radius: 20px 20px 0 0; 
-    max-height: 90vh; 
+    max-height: 90vh; /* স্ক্রিনের ৯০% নেবে, নিচে বাটন ফিট হবে */
+    border-radius: 20px;
   }
   .modal-image-container { 
-    height: 40vh; 
-    min-height: 250px;
-    border-radius: 20px 20px 0 0; 
+    height: 300px; /* মোবাইলে ছবির উচ্চতা ৩০০ পিক্সেল */
   }
-  .action-buttons { padding: 15px; }
+  .action-buttons { 
+    padding: 12px; 
+    gap: 6px; 
+  }
+  .btn { 
+    padding: 10px; 
+    font-size: 0.85rem; 
+  }
 }
 
 /* =========================================
-   FOOTER
+   ৮. ফুটার এবং মোবাইল স্টিকি বার
 ========================================= */
-.footer { background: rgba(250, 249, 246, 0.5); padding: 60px 20px 40px; text-align: center; border-top: 1px solid var(--border-color); backdrop-filter: blur(20px); }
-.footer h2 { font-size: 1.6rem; margin-bottom: 10px; font-weight: 800; color: var(--primary); }
-.footer p { color: var(--text-muted); margin-bottom: 30px; font-size: 1rem; }
-.social-links-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 30px; }
+.footer { background: var(--card-bg); padding: 60px 20px; text-align: center; border-top: 1px solid var(--border-color); }
+.footer h2 { font-size: 1.5rem; margin-bottom: 10px; font-weight: 800; color: var(--primary); }
+.footer p { color: var(--text-muted); margin-bottom: 30px; font-size: 0.95rem; }
+.social-links-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .social-links-grid a { 
-  display: inline-block; padding: 12px 20px; background: var(--card-bg); color: var(--primary); 
-  font-weight: 600; border-radius: 12px; border: 1px solid var(--border-color); 
-  transition: all 0.3s ease; font-size: 0.9rem; box-shadow: var(--shadow-sm);
+  padding: 12px 20px; background: #F9F8F6; color: var(--primary); 
+  font-weight: 600; border-radius: 8px; border: 1px solid var(--border-color); 
+  transition: all 0.3s ease; font-size: 0.9rem; 
 }
-.social-links-grid a:hover { background: var(--accent); color: #fff; transform: translateY(-3px); box-shadow: var(--shadow-lg); }
-.copyright { font-size: 0.85rem; color: var(--text-muted); }
+.social-links-grid a:hover { background: var(--accent); color: #fff; }
 
-/* =========================================
-   MOBILE STICKY BOTTOM BAR
-========================================= */
 .mobile-sticky-bar {
   display: none; position: fixed; bottom: 0; left: 0; width: 100%;
-  background: rgba(250, 249, 246, 0.95); backdrop-filter: blur(20px);
-  padding: 12px 20px; box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
-  z-index: 999; gap: 12px; border-top: 1px solid var(--border-color);
+  background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+  padding: 12px 20px; border-top: 1px solid var(--border-color); z-index: 999; gap: 12px;
 }
-.sticky-btn {
-  flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 14px; border-radius: 12px; font-weight: 700; font-size: 0.95rem;
-  text-decoration: none; transition: all 0.2s ease;
-}
-.sticky-btn:active { transform: scale(0.95); }
-.sticky-btn.wa { background: #25D366; color: #fff; }
-.sticky-btn.shop { background: var(--primary); color: #fff; }
+.sticky-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px; border-radius: 10px; font-weight: 700; color: #fff; }
+.sticky-btn.wa { background: #25D366; }
+.sticky-btn.shop { background: var(--primary); }
 
 /* =========================================
-   RESPONSIVENESS (Mobile First Focus)
+   ৯. মোবাইল রেসপন্সিভ এবং পারফরম্যান্স
 ========================================= */
 @media (min-width: 768px) {
   .mobile-sticky-bar { display: none; }
@@ -445,211 +396,100 @@ a { text-decoration: none; color: inherit; }
 
 @media (max-width: 767px) {
   .mobile-sticky-bar { display: flex; }
-  
-  /* Typography Adjustments */
-  .hero { padding: 50px 20px 40px; }
   .hero-content h2 { font-size: 2.2rem; }
   .hero-content p { font-size: 1rem; }
-  
-  /* Search Bar Layout */
-  .toolbar { flex-direction: column; align-items: flex-start; gap: 15px; }
-  .filter-controls { max-width: 100%; flex-direction: column; }
-  .filter-controls input, .filter-controls select { width: 100%; }
-  
-  /* Product Grid 2 Columns */
-  .grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
-  .card img { height: 180px; }
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .card img { height: 180px; padding: 10px; }
   .card-body { padding: 12px; }
-  .card-body h3 { font-size: 0.9rem; }
-  .card-body .price { font-size: 1.1rem; margin-bottom: 12px; }
-  .view-details-btn { padding: 10px; font-size: 0.8rem; }
+  .card-body h3 { font-size: 0.85rem; }
+  .card-body .price { font-size: 1.1rem; margin-bottom: 10px; }
+  .view-details-btn { padding: 8px; font-size: 0.8rem; }
   
-  /* Bottom Sheet Modal */
   .modal { padding: 0; align-items: flex-end; }
-  .modal-content { border-radius: 28px 28px 0 0; max-height: 92vh; width: 100%; }
-  .modal-image-container { height: 45vh; border-radius: 28px 28px 0 0; }
-  .action-buttons { padding: 20px 20px 30px; }
-  .details-modal-content { padding: 30px 20px 40px; }
+  .modal-content { border-radius: 24px 24px 0 0; max-height: 90vh; }
+  .modal-image-container { height: 45vh; }
 }
-/* =========================================
-   MOBILE FIXES (Navbar & Modal Buttons)
-========================================= */
 
-/* ১. মোবাইল নেভবার ফিক্স (মেনু যাতে ভেঙে না যায়) */
-@media (max-width: 767px) {
-  .nav-container { 
-    flex-direction: column; /* লোগো ওপরে, মেনু নিচে থাকবে */
-    padding: 10px 15px; 
-    gap: 10px; 
+/* অ্যাক্সেসিবিলিটি (Reduced Motion) */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
-  .logo { 
-    font-size: 1.2rem; 
-  }
-  .nav-links { 
-    display: flex; 
-    gap: 15px; /* মেনুর মাঝে দূরত্ব */
-    flex-wrap: nowrap;
-    width: 100%;
-    justify-content: center; /* মেনু মাঝখানে থাকবে */
-  }
-  .nav-links a { 
-    margin-left: 0; 
-    font-size: 0.85rem; 
-    padding: 5px;
-  }
-}
-
-/* ২. মডালের বাটন ফিক্স (লেখা যাতে সাদা হয়ে না যায়) */
-.action-buttons { 
-  display: flex; 
-  flex-direction: column; 
-  gap: 10px; 
-  padding: 15px; 
-  background: #fff;
-}
-
-.btn { 
-  display: flex !important; 
-  align-items: center; 
-  justify-content: center; 
-  gap: 8px; 
-  padding: 12px; 
-  border-radius: 10px; 
-  color: #fff !important; /* লেখা সবসময় সাদা দেখাবে */
-  font-weight: 600; 
-  font-size: 0.9rem; 
-  border: none; 
-  width: 100%;
-  opacity: 1 !important;
-}
-
-/* Details বাটন */
-.btn.black-btn { 
-  background: #F4F4F4 !important; 
-  color: #111 !important; /* Details এর লেখা কালো থাকবে */
-}
-
-/* বড় Messenger বাটন */
-.btn.msg-large {
-  background: #0084FF !important; 
-  font-size: 0.95rem;
-}
-
-/* ছোট বাটনগুলো (WhatsApp & FB) */
-.secondary-contacts {
-  display: flex;
-  gap: 10px;
-  width: 100%;
-}
-.btn.wa-small { 
-  background: #25D366 !important; 
-}
-.btn.fb-small { 
-  background: #1877F2 !important; 
-}
-
-/* আইকনের সাইজ নিশ্চিত করা */
-.btn i {
-  font-size: 1.1rem;
-  color: inherit;
 }
 
 /* =========================================
-   TOP-TIER PREMIUM ANIMATIONS
+   PREMIUM HERO & CATEGORY ANIMATIONS
 ========================================= */
 
-/* --- ১. নেভবারের স্মুথ এন্ট্রি (মখমলের মতো নামবে) --- */
-@keyframes navSlideDown {
-  0% { transform: translateY(-100%); opacity: 0; }
-  100% { transform: translateY(0); opacity: 1; }
-}
-.navbar {
-  animation: navSlideDown 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+/* ১. সিনেম্যাটিক এন্ট্রি অ্যানিমেশন (নিচ থেকে ভেসে আসা) */
+@keyframes cinematicUp {
+  0% { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
 
-/* --- ২. লোগোতে থ্রিডি টিল্ট এবং রয়্যাল শাইন --- */
-@keyframes logoGlow {
-  0% { box-shadow: 0 0 10px rgba(163, 140, 117, 0.3); }
-  50% { box-shadow: 0 0 20px rgba(163, 140, 117, 0.6); }
-  100% { box-shadow: 0 0 10px rgba(163, 140, 117, 0.3); }
+.hero-content .badge {
+  animation: cinematicUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+  opacity: 0;
+}
+.hero-content h2 {
+  animation: cinematicUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+  opacity: 0;
+}
+.hero-content p {
+  animation: cinematicUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+  opacity: 0;
+}
+.hero-btn {
+  animation: cinematicUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+  opacity: 0;
 }
 
-@keyframes shineSweep {
-  0% { left: -100%; }
-  20% { left: 100%; }
-  100% { left: 100%; }
+/* ২. লোগোতে রয়্যাল পালস এবং টেক্সটে গোল্ডেন শাইন */
+@keyframes logoPulse {
+  0% { box-shadow: 0 0 0 0 rgba(198, 167, 106, 0.3); }
+  70% { box-shadow: 0 0 0 10px rgba(198, 167, 106, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(198, 167, 106, 0); }
+}
+@keyframes textShineLive {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
 }
 
 .logo-img {
-  border-radius: 50%;
-  position: relative;
-  z-index: 1;
-  animation: logoGlow 4s ease-in-out infinite;
-  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  animation: logoPulse 3s infinite;
+  border: 1px solid var(--accent); /* সোনালী বর্ডার */
 }
 
-/* লোগোতে আলোর ঝলক */
-.logo {
-  position: relative;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  padding: 5px;
-  border-radius: 12px;
+.logo-text i {
+  background: linear-gradient(90deg, #C6A76A 0%, #FFF5D1 50%, #C6A76A 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textShineLive 4s linear infinite;
 }
 
-.logo::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 50%;
-  height: 100%;
-  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0) 100%);
-  transform: skewX(-25deg);
-  animation: shineSweep 5s infinite;
-}
-
-/* মাউস নিলে লোগো থ্রিডি টিল্ট (ডেস্কটপ) */
-@media (hover: hover) {
-  .logo:hover .logo-img {
-    transform: scale(1.1) rotate(8deg) translateY(-3px);
-    box-shadow: 0 10px 20px rgba(163, 140, 117, 0.4);
-  }
-}
-
-/* --- ৩. হিরো সেকশনে মাউস-ট্র্যাকিং গ্লো (Aurora Effect) --- */
+/* ৩. হিরো সেকশনে অরোরা গ্লো (পেছনের আলো) */
 .hero {
   position: relative;
   overflow: hidden;
-  background: #FAF9F6; /* বেস কালার */
+}
+
+@keyframes auroraRotate {
+  0% { transform: rotate(0deg) scale(1); opacity: 0.3; }
+  50% { transform: rotate(180deg) scale(1.2); opacity: 0.5; }
+  100% { transform: rotate(360deg) scale(1); opacity: 0.3; }
 }
 
 .hero::before {
-  content: "";
+  content: '';
   position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  /* মাউসের পজিশন অনুযায়ী গ্লো মুভ করবে */
-  background: radial-gradient(
-    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
-    rgba(163, 140, 117, 0.15), 
-    transparent 40%
-  );
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle at 50% 50%, rgba(198, 167, 106, 0.15) 0%, transparent 50%);
+  animation: auroraRotate 15s linear infinite;
   z-index: 0;
-  pointer-events: none;
-  transition: background 0.1s ease;
-}
-
-/* মোবাইলের জন্য গ্লো একটু বড় হবে */
-@media (max-width: 767px) {
-  .hero::before {
-    background: radial-gradient(
-      400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
-      rgba(163, 140, 117, 0.2), 
-      transparent 50%
-    );
-  }
+  pointer-events: none; /* যাতে ক্লিকে বাধা না দেয় */
 }
 
 .hero-content {
@@ -657,153 +497,114 @@ a { text-decoration: none; color: inherit; }
   z-index: 1; /* গ্লোর ওপরে থাকবে */
 }
 
-/* --- ৪. "GenZ Gallery" লেখায় প্রিমিয়াম গোল্ডেন শাইন --- */
-@keyframes textGradientMove {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 200% 50%; }
+/* ৪. ক্যাটাগরি বাটনে স্প্রিং এবং শাইন ইফেক্ট */
+@keyframes categoryPop {
+  0% { opacity: 0; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1); }
 }
 
-.logo-text i {
-  background: linear-gradient(90deg, #A38C75, #E5D3C1, #A38C75);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: textGradientMove 3s linear infinite;
-  font-weight: 800;
-}
-/* =========================================
-   STYLISH & PREMIUM MOBILE ANIMATIONS
-========================================= */
-
-/* ----- ১. প্রোডাক্ট কার্ড (স্টাইলিশ লুক) ----- */
-.card {
-  background: #FFFFFF;
-  border-radius: 20px;
-  border: 1px solid #F0F0F0;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); /* হালকা প্রিমিয়াম শ্যাডো */
-  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
-  will-change: transform;
-}
-
-/* মোবাইলে ট্যাপ করার সাথে সাথে হালকা প্রেস হবে */
-.card:active {
-  transform: scale(0.97);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
-}
-
-/* ----- ২. প্রোডাক্ট ইমেজ (১০০% সুরক্ষিত) ----- */
-.card img {
-  object-fit: contain !important;
-  background-color: #FAF9F6;
-  padding: 15px;
-  transition: none !important; /* ছবি একদম স্থির থাকবে */
-}
-
-/* ----- ৩. View Details বাটন (স্মার্ট ডিজাইন) ----- */
-.view-details-btn {
-  position: relative;
-  background-color: transparent;
-  color: var(--primary);
-  border: 1.5px solid var(--border-color);
-  border-radius: 12px;
-  padding: 12px;
-  font-weight: 700;
-  font-size: 0.9rem;
-  transition: all 0.3s ease;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
-/* মাউস নিলে বা ট্যাপ করলে সুন্দর প্রেস ইফেক্ট */
-.view-details-btn:active {
-  transform: scale(0.94) translateY(2px); /* স্প্রিং ইফেক্ট */
-  background-color: var(--primary);
-  color: #fff;
-  border-color: var(--primary);
-}
-
-/* ----- ৪. অর্ডার বাটনগুলো (গ্রেডিয়েন্ট ও গ্লো) ----- */
-.btn {
-  border-radius: 12px;
-  padding: 14px;
-  font-weight: 700;
-  font-size: 0.95rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  transition: transform 0.15s ease, box-shadow 0.2s ease;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-  border: none;
-  color: #fff;
+.category-card {
   position: relative;
   overflow: hidden;
+  animation: categoryPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* হোয়াটসঅ্যাপ গ্রেডিয়েন্ট */
-.btn.wa, .wa-small {
-  background: linear-gradient(135deg, #25D366, #1DA851);
-  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
-}
-.btn.wa:active, .wa-small:active {
-  transform: scale(0.93);
-  box-shadow: 0 2px 5px rgba(37, 211, 102, 0.2);
-}
-
-/* মেসেঞ্জার গ্রেডিয়েন্ট */
-.btn.msg-large {
-  background: linear-gradient(135deg, #0084FF, #0066CC);
-  box-shadow: 0 4px 12px rgba(0, 132, 255, 0.3);
-}
-.btn.msg-large:active {
-  transform: scale(0.93);
-  box-shadow: 0 2px 5px rgba(0, 132, 255, 0.2);
+/* ক্যাটাগরি বাটনে আলোর ঝলক (Shine) */
+.category-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 50%; height: 100%;
+  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0) 100%);
+  transform: skewX(-25deg);
+  transition: all 0.5s ease;
 }
 
-/* ফেসবুক গ্রেডিয়েন্ট */
-.btn.fb-small {
-  background: linear-gradient(135deg, #1877F2, #0C5DC7);
-  box-shadow: 0 4px 12px rgba(24, 119, 242, 0.3);
-}
-.btn.fb-small:active {
-  transform: scale(0.93);
-  box-shadow: 0 2px 5px rgba(24, 119, 242, 0.2);
+.category-card:hover::before {
+  left: 150%;
 }
 
-/* =========================================
-   ডেস্কটপের জন্য (মাউস হোভার)
-========================================= */
-@media (hover: hover) {
-  .card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 30px rgba(163, 140, 117, 0.15);
-    border-color: rgba(163, 140, 117, 0.3);
-  }
-  
-  .view-details-btn:hover {
-    background-color: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-  }
-  
-  .btn.wa:hover { box-shadow: 0 6px 15px rgba(37, 211, 102, 0.4); }
-  .btn.msg-large:hover { box-shadow: 0 6px 15px rgba(0, 132, 255, 0.4); }
-  .btn.fb-small:hover { box-shadow: 0 6px 15px rgba(24, 119, 242, 0.4); }
+/* ক্যাটাগরি বাটনে হোভার করলে */
+.category-card:hover {
+  transform: translateY(-4px) scale(1.05);
+  background: var(--accent); /* সোনালী ব্যাকগ্রাউন্ড */
+  color: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 10px 20px rgba(198, 167, 106, 0.2);
+}
+
+/* ক্যাটাগরি বাটনে ট্যাপ করলে (মোবাইল) */
+.category-card:active {
+  transform: scale(0.95);
 }
 
 /* =========================================
-   অ্যাক্সেসিবিলিটি
+   LIVE FLYING BIRDS (Guaranteed Visible)
 ========================================= */
-@media (prefers-reduced-motion: reduce) {
-  .card, .btn, .view-details-btn {
-    transition: none !important;
-    transform: none !important;
-  }
+
+.birds-container {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  overflow: hidden;
+  z-index: 5; /* ⭐ নিশ্চিত করা হলো যাতে পেছনে না ঢেকে যায় */
+  pointer-events: none; /* ক্লিকে বাধা দেবে না */
 }
 
+.bird {
+  position: absolute;
+  font-size: 30px; /* পাখির সাইজ */
+  opacity: 0;
+  /* ফিল্টার দিয়ে পাখিকে গোল্ডেন করা হলো */
+  filter: drop-shadow(0 0 5px rgba(198, 167, 106, 0.8)) sepia(1) hue-rotate(5deg) saturate(3);
+}
+
+/* পাখি ১ */
+.bird-1 {
+  animation: flyPath1 20s linear infinite;
+}
+
+/* পাখি ২ */
+.bird-2 {
+  font-size: 20px;
+  animation: flyPath2 25s linear infinite;
+  animation-delay: 5s;
+}
+
+/* পাখি ৩ */
+.bird-3 {
+  font-size: 15px;
+  animation: flyPath3 15s linear infinite;
+  animation-delay: 10s;
+}
+
+/* পাখি ওড়ার পথ (মোবাইলের জন্য vw/vh ব্যবহার করা হয়েছে) */
+@keyframes flyPath1 {
+  0% { transform: translate(-10vw, 80vh) scaleX(1); opacity: 0; }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.8; }
+  100% { transform: translate(110vw, 10vh) scaleX(1); opacity: 0; }
+}
+
+@keyframes flyPath2 {
+  0% { transform: translate(-10vw, 40vh) scaleX(1); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% { transform: translate(110vw, 60vh) scaleX(-1); opacity: 0; }
+}
+
+@keyframes flyPath3 {
+  0% { transform: translate(110vw, 20vh) scaleX(-1); opacity: 0; }
+  10% { opacity: 0.5; }
+  90% { opacity: 0.5; }
+  100% { transform: translate(-10vw, 90vh) scaleX(-1); opacity: 0; }
+}
+
+/* মোবাইলে পাখি আরও হালকা দেখাবে যাতে চোখে লাগে না */
+@media (max-width: 767px) {
+  .bird { filter: drop-shadow(0 0 3px rgba(198, 167, 106, 0.5)) sepia(1) hue-rotate(5deg) saturate(2); }
+  .bird-1 { font-size: 24px; }
+  .bird-2 { font-size: 18px; }
+  .bird-3 { font-size: 14px; }
+}
