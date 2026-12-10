@@ -221,22 +221,69 @@ a { text-decoration: none; color: inherit; }
 }
 .close-btn:hover { background: #fff; }
 
+/* =========================================
+   UNIQUE IMAGE BORDER & GLOW ANIMATION
+========================================= */
+
 .modal-image-container { 
   position: relative; 
   width: 100%; 
-  height: 320px; /* আগের ৪০০ থেকে কমিয়ে ৩২০ করা হলো */
-  background: #F9F8F6; 
+  height: 380px; 
+  background: linear-gradient(135deg, #FAF9F6, #F0EDE6); 
   display: flex; 
   align-items: center; 
   justify-content: center; 
   overflow: hidden; 
-  border-radius: 20px 20px 0 0;
+  padding: 20px; /* ছবি চারপাশে ফাঁকা জায়গা */
 }
+
+/* ১. ছবির পেছনের অ্যানিমেটেড গ্লো */
+.modal-image-container::before {
+  content: '';
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: var(--accent); /* গোল্ডেন কালার */
+  filter: blur(70px); 
+  opacity: 0.3;
+  animation: breatheGlow 4s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+@keyframes breatheGlow {
+  0% { transform: scale(1); opacity: 0.2; }
+  100% { transform: scale(1.4); opacity: 0.5; }
+}
+
+/* ২. মূল ছবি (কোনো নড়াচড়া নেই, কাটবে না) */
 #mainModalImg { 
+  position: relative;
+  z-index: 1;
   width: 100%; 
   height: 100%; 
-  object-fit: contain; 
-  cursor: default; 
+  object-fit: contain; /* ছবি পুরোপুরি ফিট হবে, কাটবে না */
+  cursor: default;
+  /* animation: floatImage... সরিয়ে দেওয়া হয়েছে */
+}
+
+/* ৩. ছবির চারপাশে অ্যানিমেটেড বর্ডার (Animated Border) */
+.modal-image-container::after {
+  content: '';
+  position: absolute;
+  top: 15px; left: 15px; right: 15px; bottom: 15px;
+  border-radius: 16px;
+  /* একটি সোনালী ও সবুজের গ্রেডিয়েন্ট বর্ডার */
+  background: linear-gradient(45deg, var(--accent), var(--accent-green), var(--accent));
+  background-size: 200% 200%;
+  z-index: 0;
+  animation: borderGlow 3s linear infinite;
+  opacity: 0.6;
+}
+
+/* বর্ডার ঘোরার/রঙ বদলানোর অ্যানিমেশন */
+@keyframes borderGlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
 }
 
 .thumbnail-container { 
@@ -623,4 +670,237 @@ a { text-decoration: none; color: inherit; }
   -webkit-text-fill-color: transparent;
   animation: textGradientMove 3s linear infinite;
   font-weight: 800;
+}
+/* =========================================
+   STYLISH & PREMIUM MOBILE ANIMATIONS
+========================================= */
+
+/* ----- ১. প্রোডাক্ট কার্ড (স্টাইলিশ লুক) ----- */
+.card {
+  background: #FFFFFF;
+  border-radius: 20px;
+  border: 1px solid #F0F0F0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); /* হালকা প্রিমিয়াম শ্যাডো */
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+  will-change: transform;
+}
+
+/* মোবাইলে ট্যাপ করার সাথে সাথে হালকা প্রেস হবে */
+.card:active {
+  transform: scale(0.97);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+}
+
+/* ----- ২. প্রোডাক্ট ইমেজ (১০০% সুরক্ষিত) ----- */
+.card img {
+  object-fit: contain !important;
+  background-color: #FAF9F6;
+  padding: 15px;
+  transition: none !important; /* ছবি একদম স্থির থাকবে */
+}
+
+/* ----- ৩. View Details বাটন (স্মার্ট ডিজাইন) ----- */
+.view-details-btn {
+  position: relative;
+  background-color: transparent;
+  color: var(--primary);
+  border: 1.5px solid var(--border-color);
+  border-radius: 12px;
+  padding: 12px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* মাউস নিলে বা ট্যাপ করলে সুন্দর প্রেস ইফেক্ট */
+.view-details-btn:active {
+  transform: scale(0.94) translateY(2px); /* স্প্রিং ইফেক্ট */
+  background-color: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* ----- ৪. অর্ডার বাটনগুলো (গ্রেডিয়েন্ট ও গ্লো) ----- */
+.btn {
+  border-radius: 12px;
+  padding: 14px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  border: none;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+/* হোয়াটসঅ্যাপ গ্রেডিয়েন্ট */
+.btn.wa, .wa-small {
+  background: linear-gradient(135deg, #25D366, #1DA851);
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+}
+.btn.wa:active, .wa-small:active {
+  transform: scale(0.93);
+  box-shadow: 0 2px 5px rgba(37, 211, 102, 0.2);
+}
+
+/* মেসেঞ্জার গ্রেডিয়েন্ট */
+.btn.msg-large {
+  background: linear-gradient(135deg, #0084FF, #0066CC);
+  box-shadow: 0 4px 12px rgba(0, 132, 255, 0.3);
+}
+.btn.msg-large:active {
+  transform: scale(0.93);
+  box-shadow: 0 2px 5px rgba(0, 132, 255, 0.2);
+}
+
+/* ফেসবুক গ্রেডিয়েন্ট */
+.btn.fb-small {
+  background: linear-gradient(135deg, #1877F2, #0C5DC7);
+  box-shadow: 0 4px 12px rgba(24, 119, 242, 0.3);
+}
+.btn.fb-small:active {
+  transform: scale(0.93);
+  box-shadow: 0 2px 5px rgba(24, 119, 242, 0.2);
+}
+
+/* =========================================
+   ডেস্কটপের জন্য (মাউস হোভার)
+========================================= */
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(163, 140, 117, 0.15);
+    border-color: rgba(163, 140, 117, 0.3);
+  }
+  
+  .view-details-btn:hover {
+    background-color: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  
+  .btn.wa:hover { box-shadow: 0 6px 15px rgba(37, 211, 102, 0.4); }
+  .btn.msg-large:hover { box-shadow: 0 6px 15px rgba(0, 132, 255, 0.4); }
+  .btn.fb-small:hover { box-shadow: 0 6px 15px rgba(24, 119, 242, 0.4); }
+}
+
+/* =========================================
+   অ্যাক্সেসিবিলিটি
+========================================= */
+@media (prefers-reduced-motion: reduce) {
+  .card, .btn, .view-details-btn {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* =========================================
+   PREMIUM GLASS & SOFT REVEAL ANIMATION
+========================================= */
+
+/* ১. মডালের মূল কন্টেইনার */
+.modal-content {
+  background: #FFFFFF;
+  border-radius: 28px;
+  width: 100%;
+  max-width: 450px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  
+  /* কাঁচের মতো স্বচ্ছ বর্ডার */
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  
+  /* খুব নরম এবং গভীর ছায়া (Soft Shadow) */
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.05),
+    0 30px 60px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  /* ওপেন হওয়ার সময় স্মুথ ওয়াটার-ড্রপ অ্যানিমেশন */
+  animation: glassReveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: bottom center;
+}
+
+/* ২. অ্যানিমেশন (নিচ থেকে ওপরে উঠে আসবে এবং হালকা জুম হবে) */
+@keyframes glassReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.98);
+    box-shadow: 0 0 0 rgba(0,0,0,0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    box-shadow: 
+      0 10px 30px rgba(0, 0, 0, 0.05),
+      0 30px 60px rgba(0, 0, 0, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+}
+
+/* ৩. ছবির কন্টেইনারে একটি সূক্ষ্ম গ্লাস রিফ্লেকশন (Shine) */
+.modal-image-container {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  background: linear-gradient(180deg, #FAF9F6 0%, #F0EDE6 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 27px 27px 0 0; /* মডালের কার্ভের সাথে মিল রাখার জন্য */
+}
+
+/* ছবির ওপর একটি হালকা আলোর ঝলক */
+.modal-image-container::after {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: linear-gradient(
+    to bottom right,
+    rgba(255,255,255,0) 40%,
+    rgba(255,255,255,0.4) 50%,
+    rgba(255,255,255,0) 60%
+  );
+  transform: rotate(30deg);
+  transition: transform 0.8s ease;
+  pointer-events: none;
+}
+
+/* পপ-আপ খোলার সময় একবার আলোর ঝলক বের হবে */
+.modal.show .modal-image-container::after {
+  animation: shineSweep 1s ease-out forwards;
+}
+
+@keyframes shineSweep {
+  0% { transform: translateX(-100%) rotate(30deg); }
+  100% { transform: translateX(100%) rotate(30deg); }
+}
+
+/* ৪. ছবি ১০০% সুরক্ষিত */
+#mainModalImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 10px;
+  position: relative;
+  z-index: 2; /* আলোর ঝলকের ওপরে থাকার জন্য */
+  filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1)); /* ছবির নিজস্ব 3D শ্যাডো */
 }

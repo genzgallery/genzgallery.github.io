@@ -83,19 +83,23 @@ function openImageModal(product) {
   setupOrderLinks(product);
   imageModal.classList.add('show');
 }
-// ৩. অর্ডার বাটনের লিংক তৈরি
+
+// ৩. অর্ডার বাটনের লিংক তৈরি (এখানে PID যুক্ত করা হলো)
 function setupOrderLinks(product) {
-  const text = `Hi GenZ Gallery, I want to order:\n\nProduct: ${product.name}\nPrice: ৳${product.price}\n\nMy details:\nName: \nPhone: \nAddress: `;
+  const text = `Hi GenZ Gallery, I want to order:\n\nProduct: ${product.name}\nPID: ${product.id}\nPrice: ৳${product.price}\n\nMy details:\nName: \nPhone: \nAddress: `;
   
   if(orderWaBtn) orderWaBtn.href = `https://wa.me/${contacts.whatsapp}?text=${encodeURIComponent(text)}`;
   if(orderMsgBtn) orderMsgBtn.href = `https://m.me/${contacts.messenger}`;
   if(orderFbBtn) orderFbBtn.href = `https://www.facebook.com/GenZGallery.bd`;
 }
 
-// ৪. ডিটেইলস বাটনে ক্লিক করলে
+// ৪. ডিটেইলস বাটনে ক্লিক করলে (এখানে PID সেট করা হলো)
 if (detailsBtn) {
   detailsBtn.onclick = () => {
     if (!currentProduct) return;
+    
+    // ⭐ এখানে PID ডেটা সেট হচ্ছে
+    document.getElementById('detailPID').textContent = `PID: ${currentProduct.id}`;
     
     document.getElementById('detailTitle').textContent = currentProduct.name;
     document.getElementById('detailPrice').textContent = `৳${currentProduct.price}`;
@@ -120,7 +124,7 @@ if (detailsBtn) {
 function applyFilters() {
   let filtered = [...products];
 
-  // ক্যাটাগরি ফিল্টার (সবকিছু ছোট হাতের অক্ষরে মিলানো হবে)
+  // ক্যাটাগরি ফিল্টার
   if (currentCategory !== 'all') {
     filtered = filtered.filter(p => p.category && p.category.toLowerCase() === currentCategory.toLowerCase());
   }
@@ -157,29 +161,22 @@ window.onclick = (e) => {
   if (e.target === detailsModal) detailsModal.classList.remove('show'); 
 };
 
-// ⭐️⭐️⭐️ ক্যাটাগরি ফিল্টার ফাংশন (গ্লোবাল)
+// ⭐️⭐️⭐️ ক্যাটাগরি ফিল্টার ফাংশন
 window.filterByCategory = function(cat) {
-  console.log("Category clicked:", cat); // ব্রাউজারের Console-এ দেখা যাবে
-  
   currentCategory = cat;
   
-  // ফিল্টার অ্যাপ্লাই করা
   let filtered = [...products];
   if (currentCategory !== 'all') {
     filtered = filtered.filter(p => p.category && p.category.toLowerCase() === currentCategory.toLowerCase());
   }
   
-  // সার্চ বক্স যদি কিছু লেখা থাকে, সেটাও মিলিয়ে দেখা
   const searchInput = document.getElementById('search');
   if (searchInput && searchInput.value) {
     const query = searchInput.value.toLowerCase();
     filtered = filtered.filter(p => p.name && p.name.toLowerCase().includes(query));
   }
   
-  // রেন্ডার করা
   renderProducts(filtered);
-  
-  // প্রোডাক্ট সেকশনে স্ক্রল করে নিয়ে যাওয়া
   document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
 };
 
@@ -192,20 +189,15 @@ applyFilters();
 document.addEventListener('mousemove', (e) => {
   const hero = document.querySelector('.hero');
   if (hero) {
-    const x = e.clientX;
-    const y = e.clientY;
-    hero.style.setProperty('--mouse-x', `${x}px`);
-    hero.style.setProperty('--mouse-y', `${y}px`);
+    hero.style.setProperty('--mouse-x', `${e.clientX}px`);
+    hero.style.setProperty('--mouse-y', `${e.clientY}px`);
   }
 });
 
-// মোবাইলে টাচ করার সময়ও গ্লো মুভ করবে
 document.addEventListener('touchmove', (e) => {
   const hero = document.querySelector('.hero');
   if (hero && e.touches.length > 0) {
-    const x = e.touches[0].clientX;
-    const y = e.touches[0].clientY;
-    hero.style.setProperty('--mouse-x', `${x}px`);
-    hero.style.setProperty('--mouse-y', `${y}px`);
+    hero.style.setProperty('--mouse-x', `${e.touches[0].clientX}px`);
+    hero.style.setProperty('--mouse-y', `${e.touches[0].clientY}px`);
   }
 }, { passive: true });
