@@ -859,3 +859,69 @@ body::before {
     box-shadow: var(--shadow-subtle);
   }
 }
+
+/* =========================================
+   HEADER EMPTY SPACE FIX (Luxury Ornaments)
+========================================= */
+
+@media (max-width: 767px) {
+  /* নেভবারের ব্যাকগ্রাউন্ডে একটি হালকা সোনালী গ্লো */
+  .navbar {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #FAF9F6 0%, #F3EFE6 100%);
+  }
+
+  /* লোগোর দুই পাশে সোনালী ডিজাইন (Pseudo-elements) */
+  .navbar::before,
+  .navbar::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 60px; /* ডিজাইনের প্রস্থ */
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    z-index: 1;
+  }
+
+  /* বাম পাশের ডিজাইন */
+  .navbar::before {
+    left: 15px;
+    transform: translateY(-50%);
+  }
+
+  /* ডান পাশের ডিজাইন */
+  .navbar::after {
+    right: 15px;
+    transform: translateY(-50%);
+  }
+
+  /* নেভবার কন্টেইনারকে আরও সেন্টার করা */
+  .nav-container {
+    position: relative;
+    z-index: 2;
+    padding: 15px 10px;
+  }
+
+  /* মেনু লিংকগুলো একটু বড় করা হলো যাতে খালি জায়গা কম দেখায় */
+  .nav-links {
+    gap: 25px;
+    margin-top: 10px;
+  }
+
+  .nav-links a {
+    font-size: 1.05rem;
+    letter-spacing: 0.5px;
+  }
+
+  /* লোগোর সাইজ আরেকটু বাড়ানো হলো */
+  .logo-img {
+    width: 70px;
+    height: 70px;
+  }
+
+  .logo-text {
+    font-size: 1.6rem;
+    margin-top: 5px;
+  }
+}
