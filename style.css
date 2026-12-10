@@ -608,3 +608,67 @@ a { text-decoration: none; color: inherit; }
   .bird-2 { font-size: 18px; }
   .bird-3 { font-size: 14px; }
 }
+
+/* =========================================
+   CENTERED LUXURY NAVBAR (Mobile First)
+========================================= */
+
+@media (max-width: 767px) {
+  /* নেভবার কন্টেইনার */
+  .nav-container {
+    flex-direction: column; /* সবকিছু ওপর থেকে নিচে সাজাবে */
+    justify-content: center;
+    align-items: center;
+    padding: 20px 15px 15px;
+    gap: 15px; /* লোগো এবং মেনুর মাঝে দূরত্ব */
+  }
+
+  /* লোগো সেকশন */
+  .logo {
+    flex-direction: column; /* লোগো ছবি ওপরে, লেখা নিচে */
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .logo-img {
+    width: 60px; /* লোগো একটু বড় ও প্রফেশনাল করা হলো */
+    height: 60px;
+  }
+
+  .logo-text {
+    font-size: 1.5rem; /* ব্র্যান্ডের নাম বড় করা হলো */
+    justify-content: center;
+  }
+
+  /* মেনু লিংকসমূহ */
+  .nav-links {
+    display: flex;
+    flex-direction: row; /* পাশাপাশি থাকবে */
+    justify-content: center;
+    gap: 20px; /* লিংকের মাঝে দূরত্ব */
+    width: 100%;
+  }
+
+  .nav-links a {
+    margin-left: 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--primary);
+    position: relative;
+  }
+
+  /* মেনু লিংকের নিচে গোল্ডেন আন্ডারলাইন (হোভার বা একটিভ হলে) */
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; width: 0; height: 2px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+  }
+  
+  .nav-links a:active::after,
+  .nav-links a:hover::after {
+    width: 100%;
+  }
+}
